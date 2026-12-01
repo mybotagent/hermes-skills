@@ -2,6 +2,23 @@
 
 누적 세션 노트. 각 항목은 (날짜, 발견, 적용) 형식.
 
+## 2026-11-30 (21:00 KST) — P19 재발(committed+push 변형, 11-02 이후 28일 연속 종료) + P36 15차 (11-30 브리핑 백필, 원본 CJK 4자 제거) + stale 56/0/25 + audit 7종 통과 + push 성공
+- **P19 재발 — committed+push 변형**: `hermes-config-sync` 크론 커밋 `4314340`(2026-11-29 13:30 KST)이 index.md footer 뒤에 rogue 1건(빈 줄 + PAT A 등록행) 삽입 후 push 완료. 3단계 판별: working tree 1 / HEAD 1 / origin/main 1 → committed 변형
+  - 오염 커밋 diff = rogue 2줄뿐(정식 수정 0건) → parent `1669d25`는 '자동 추가' 0건(청정) 확인 후 `git show 4314340^:index.md > index.md` **parent 복원 경로** 적용
+  - `raw/2026-W48-weekly-recap-draft.md`는 실제 파일 존재 → **단순 삭제 금지**, raw/ 섹션 정식 형식(PAT B)으로 재등록 (P38 교훈). 끝 개행 `rstrip('\n')+'\n'`으로 복구 (P38: 외부 프로세스 편집 시 개행 누락)
+  - 교훈: 11-02 이후 28일 연속 0건이 종료됐음 → **"0건 연속"은 재발 배제가 아님**. 3단계 판별을 매 실행 독립 수행하는 것만 유효
+- audit 7종 전항목 통과: wikilink MD/WL/CD/BN/MDX 0 (95p) / markdown-link P11 0·broken 0 / **index-md registered 97 = actual 97**, dead link 0, REAL MISSING 0 / tag taxonomy 200·used 144·Unknown 0 / logs-index broken 0·notref 0·covered 13·ambiguous 0 / **stale 56 / no_date_operational 0 / no_date_immutable 25** / dup-updated 0건 (pages 204)
+  - stale 57→56 감소 = `infra/cron-jobs.md`의 `updated:`가 07-09 → 11-29로 실제 갱신(11-29 주간 메모리/wiki 정리 크론). immutable 24→25 증가 = 신규 raw draft 2건(W47·W48). 스크립트 버그 아님
+- **P36 15차 — 11-30 브리핑 백필**: 크론 `2916cc9c2ceb`이 `2026-11-30_18-13-15.md` 산출(18:13), LOG.md frontmatter `updated:`는 11-27 고정 → 미백필. 원본 `## Response`(3908~3992행) 한국어 재작성 백필, frontmatter `updated: 2026-11-30`
+  - **P37 — 원본 CJK 4자 혼입** → 한국어 재작성. **★ 재작성 중 CJK가 2회 추가 발생(실전 재확인)**: 1차 재작성이 "물가"와 "미국"을 각각 중국어 2자 어구로 표기 → 2차 검증에서 발견 후 한국어로 교체. 원본 스캔 + **재작성 본문 전체 재스캔** 둘 다 필수 (P37 4항)
+  - **P39 검증 — 신규 로그 파일 U+FFFD 0건** (`write_file` verified:true였지만 별도 확인). CJK + U+FFFD 병행 검증: LOG.md / logs/index.md / 신규 로그 `logs/2026/2026-11-30-2100.md` 모두 0건
+  - **신규 로그 파일에도 CJK 재발**: 로그 본문의 "재작성 과정" 설명에서 감지된 한자를 예시 인용한 부분이 그대로 CJK가 됨 → 서술형("각각 중국어 2자 어구")으로 재작성 후 0건 확인 (P37 5항 재확인 — 서술형 기록 원칙이 신규 로그에도 적용됨)
+- P18 스캔(`^|- `): wiki 0건 / skill references 0건
+- 로그 생성 및 등록: `logs/2026/2026-11-30-2100.md` 신규 + `logs/index.md` 행 추가 — 기준 행 `|| 11-27 21:00` prefix 복사 후 python 인서트(삽입 위치 line 13), `cat -A` 형제 행 prefix 일치 + triple-pipe 0건 + `git diff --check` 통과 + logs-index 감사 broken 0/notref 0
+- 커밋: logs `3724cfa` (master) / parent `5a6380c` (main) — 둘 다 push 완료, origin 반영 확인
+- 미해결(보고): P36 구조적 결함(브리핑 크론 toolset에 file 부재 — 근본 미해결, 매일 수동 백필), trade-pipeline 표준 수집기 미커밋 파일 6종 존재(사용자 승인 대기)
+- 참고: 11-28(토)·11-29(일)은 주말로 브리핑 크론 미실행 (스케줄 `0 18 * * 1-5` 정상 동작)
+
 ## 2026-11-27 (21:00 KST) — P19 재감염 0건 (6일 연속) + P36 14차 (11-27 브리핑 백필, 원본 CJK 0자) + stale 57/0/24 완전 일치 + audit 7종 통과 + push 성공
 - P19 3단계 판별: working tree 0 / HEAD 0 / origin/main 0 → **재감염 0건 (11-02 이후 6일 연속)**. stash 비어 있음, branch main, working tree clean
 - P18 스캔(`^|- `): wiki 0건 / skill references 0건
@@ -48,7 +65,7 @@
 - **P19 재감염 0건 — 11-21 재발 이후 3일 연속 0건 유지.** 판별 3단계: working tree 0 / HEAD 0 / origin/main 0 → `git diff HEAD --stat -- index.md` 빈 결과, stash 없음, `git status -sb` = `## main...origin/main` → **복구 경로 미실행**. index.md 내 서브모듈 경로 링크 0건, 끝 개행 정상.
 - **P36 11차**: 브리핑 크론(`2916cc9c2ceb`)이 `2026-11-24_18-37-07.md` 산출(18:37)했으나 LOG.md frontmatter `updated:` = 2026-11-23 → 11-24 브리핑 미백필. 원본 `## Response` = 3877~3957행. 원본 CJK 2자 혼입(3자 어구 1건) → 순수 한국어 재작성 후 **LOG.md 전체 CJK 0건** 검증.
   - ★ 11-19/11-20/11-23에 이어 4회 연속 **자기 작성 문장에서 CJK가 새로 생기는** 패턴 → 1차 재작성 후 LOG.md 전체 재검증으로 0건 확인. 언어 규칙 메모는 서술형으로만 기술(감지된 한자 예시 인용 금지) — 11-13/11-18/11-19/11-20 패턴 계속 적용.
-- **P37 확장 확인**: `trade-pipeline/logs/portfolio/*.json` 최근 6건(11-18~11-24) CJK 0건, `trade-pipeline/logs/*.md` 최근 5건 CJK 0건. 11-12 `化` 1자 이후 재발 없음.
+- **P37 확장 확인**: `trade-pipeline/logs/portfolio/*.json` 최근 6건(11-18~11-24) CJK 0건, `trade-pipeline/logs/*.md` 최근 5건 CJK 0건. 11-12에 1자 혼입이 있던 이후 재발 없음.
 - audit 7종 전항목 통과: wikilink 0 (94 .md) / markdown-link P11 0 / index-md **registered 96 = actual 96** (dead 0, REAL MISSING 0) / tag taxonomy 200·used 144·Unknown 0 / logs-index broken 0 notref 0 covered 13 / **stale 57 / no_date_operational 0 / no_date_immutable 24** / dup-updated 0 (199p). `git diff --check` 통과.
   - ★ stale 55 → 57 증가 원인 확인: `infra/linear-hermes-project.md`와 `people/aiprofit.md`의 `updated: 2026-10-25`가 30일 경계(2026-11-24)에 도달 → 신규 stale 2건 발생. 스크립트 버그 아님(P16 정상). immutable 24 유지(신규 raw 초안 없음).
 - P18 스캔(`^|- `) wiki 전체 0건, 스킬 references 0건, logs/index.md triple-pipe 0건.
@@ -77,9 +94,9 @@
 
 - **P19 재감염 0건 — 11-16 재발 이후 4일 연속 0건 유지.** 판별 3단계: working tree 0 / HEAD(`c6357d0`) 0 / origin/main 0 → `git diff HEAD --stat -- index.md` 빈 결과, stash 없음, `git status -sb` = `## main...origin/main` → **복구 경로 미실행**. index.md 내 서브모듈 경로 링크 0건, P18(`^|- `) wiki 전체 0건.
 - **P36 9차 재현**: 브리핑 크론(`2916cc9c2ceb`)이 `2026-11-20_18-30-40.md` 산출(18:30)했으나 `LOG.md` frontmatter `updated:` = 2026-11-19 → 11-20 브리핑 미백필. 원본 `## Response` = 3711~3837행.
-- **P37 9차**: 원본에 CJK 6자 — `典型`(리스크 오프 전형 조합), `陡峭`(기울기 급격화), `获利`(수익 실현) 각 2자 → 순수 한국어 재작성.
+- **P37 9차**: 원본에 CJK 6자(각각 2자짜리 어구 3개 — 리스크 오프의 전형 조합 / 기울기 급격화 / 수익 실현) → 순수 한국어 재작성.
   - ★ **자기 작성 문장에서도 CJK 발생 (11-13/11-18/11-19에 이어 4회 연속)**: "언어 규칙" 메모 줄에서 원본 한자를 예시로 적으려다 CJK 6자가 그대로 재삽입 → 서술형("한자 3어구")으로 교체 후 재검증.
-- **★ 신규 발견 — 기존 섹션의 CJK 잔존 (백필 이전 섹션 오염)**: 백필 후 LOG.md 전체 스캔에서 **11-20 09:24 버전체크 크론 섹션**의 `所致` 2자 잔존 발견. P37 교훈의 연장 — "원본만 검사"가 아니라 "**기존 섹션 포함 본문 전체**"를 스캔해야 함. `exit)所致.` → `exit) 때문.`로 교체 → LOG.md 전체 CJK 0건.
+- **★ 신규 발견 — 기존 섹션의 CJK 잔존 (백필 이전 섹션 오염)**: 백필 후 LOG.md 전체 스캔에서 **11-20 09:24 버전체크 크론 섹션**에 2자 어구 1건 잔존 발견. P37 교훈의 연장 — "원본만 검사"가 아니라 "**기존 섹션 포함 본문 전체**"를 스캔해야 함. 원문 2자 표기 → `exit) 때문.`로 교체 → LOG.md 전체 CJK 0건.
   - ★ 이건 **P37 검증 범위를 LOG.md 전체로 확장**해야만 잡히던 유형 — 이전 실행들은 신규 백필분만 스캔해서 통과시켰다.
 - **신규 — 미등록 태그 `version` (tag-audit Unknown 1건)**: `infra/hermes-version-management.md`(11-20 09:24 버전체크 크론 산출물)의 tags에 `version`이 있으나 taxonomy 미등록 → **SCHEMA.md infra 행에 `version` 추가**(taxonomy 199 → 200). 개별 페이지 수정 대신 taxonomy 확장.
 - **index-md registered 93 → 94**: 신규 `infra/hermes-version-management.md`가 09:24 크론에 의해 index.md 등록됨 (11-19 실행 이후 신규).
@@ -95,9 +112,9 @@
 
 - **P19 재감염 0건 — 11-16 재발 이후 3일 연속 0건 유지.** 판별 3단계: working tree 0 / HEAD(`e36210b`) 0 / origin/main 0 → `git diff HEAD --stat -- index.md` 빈 결과, stash 없음, `git status -sb` = `## main...origin/main` → **복구 경로 미실행**. index.md 내 서브모듈 경로 링크 0건.
 - **P36 8차 재현**: 브리핑 크론(`2916cc9c2ceb`)이 `2026-11-19_18-24-24.md` 산출(18:24, executions.db status=completed)했으나 `LOG.md` mtime은 11-19 09:11 고정 / frontmatter `updated:` = 2026-11-18 → 11-19 브리핑 미백필. 원본 `## Response` = 3711~3858행.
-- **P37 8차**: 원본에 CJK 6자 혼입 — `限韓令`(3730행, 한국 관련 정책 표현 3자), `记忆中`(3840행, 보유 기억 관련 표기 3자) → 순수 한국어 재작성.
-  - ★ **자기 작성 문장에서도 CJK 발생**: 1차 재작성에서 `快报`(상장 규모), `开盘`(예상 개장가) 2건이 **재작성 문장 자체에** 새로 생김 → 2차 검증에서 발견 후 `상장 예정`/`예상 개장가`로 교체. **원본 CJK만 검사하지 말고 "내가 쓴 한국어"까지 전체 본문 스캔** (11-13/11-18 교훈 재확인 — 이번에도 동일한 함정).
-- **P37 확장 확인**: `trade-pipeline/logs/portfolio/*.json` 최근 5건(11-13, 11-16~11-19) CJK 스캔 → **전부 0건**. 11-12 `化` 1자 이후 미재발.
+- **P37 8차**: 원본에 CJK 6자 혼입(3730행 한국 관련 정책 표현 3자, 3840행 보유 기억 관련 표기 3자) → 순수 한국어 재작성.
+  - ★ **자기 작성 문장에서도 CJK 발생**: 1차 재작성에서 상장 규모·예상 개장가에 해당하는 2자 어구 2건이 **재작성 문장 자체에** 새로 생김 → 2차 검증에서 발견 후 순수 한국어(상장 예정 / 예상 개장가)로 교체. **원본 CJK만 검사하지 말고 "내가 쓴 한국어"까지 전체 본문 스캔** (11-13/11-18 교훈 재확인 — 이번에도 동일한 함정).
+- **P37 확장 확인**: `trade-pipeline/logs/portfolio/*.json` 최근 5건(11-13, 11-16~11-19) CJK 스캔 → **전부 0건**. 11-12의 1자 혼입 이후 미재발.
 - audit 7종 전항목 통과: wikilink 0 (91 .md) / markdown-link P11 0 / index-md registered **93 = actual 93** (dead 0, REAL MISSING 0) / tag taxonomy 199, used 143, Unknown 0 / logs-index broken 0 notref 0 covered 13 / **stale 56 / no_date_operational 0 / no_date_immutable 23** / dup-updated 0 (190p). `git diff --check` 통과.
   - ★ **stale 57 → 56 감소 원인 확인**: `infra/dev-harness-kit-daily-review.md`의 `updated:`가 2026-08-11 → 2026-11-19로 실제 갱신 (dev-harness-kit 일일 리뷰 크론 산출물). 스크립트 버그 아님 (P16 "감소도 원인 확인" 교훈 준수).
 - **위키 본문 변경 2건**: (1) `LOG.md` — 11-19 브리핑 백필(18행) + frontmatter `updated: 2026-11-18` → `2026-11-19` (2) `infra/dev-harness-kit-daily-review.md` — 외부 크론 산출물(PR #969 리뷰) 정상 변경분.
@@ -110,12 +127,12 @@
 - **P19 재감염 0건 — 11-16 재발(committed+push 변형) 이후 2일 연속 0건 유지.** 판별 3단계: working tree 0 / HEAD(`3ca387c`) 0 / origin/main 0 → `git diff HEAD --stat -- index.md` 빈 결과, stash 없음, `git status -sb` = `## main...origin/main` → **복구 경로 미실행**.
   - index.md 내 서브모듈 경로 링크(`(logs/`, `(subagents-library/`) 0건. P18 스캔(`^|- `) wiki 전체 0건.
 - **P36 7차 재현**: 브리핑 크론(`2916cc9c2ceb`)이 `2026-11-18_18-09-34.md` 산출(18:09)했으나 `LOG.md`에 11-18 브리핑 섹션 미기록 → 수동 백필. 원본 `## Response` = 3711~3865행.
-- **P37 7차**: 원본에 CJK 7자 혼입 — `公用`(3764행 `전력·公用사업`), `拖累`(3814행 `-0.31%p를拖累`), `政策的`(3849행 `피的政策`) → 순수 한국어 재작성.
-  - ★ **검증 함정 재확인**: 1차 재작성 후 CJK 2자(`拖累`) 잔존 → 2차 전체 스캔에서 발견하고 재수정. **CJK 검증은 1회가 아니라 본문 전체 대상으로 재확인할 것** (11-13 사례와 동일 패턴).
-- **P37 확장 실증 후속 확인 (11-16 발견분)**: `trade-pipeline/logs/` 최근 산출물 6건(`full_report_20261118_1953.md`, `2026-11-18.json`, `report_20261118_1951.md`, `full_report_20261117_1845.md`, `report_20261117_1848.md`, `2026-11-17.json`) 전수 CJK 스캔 → **전부 0건**. 11-12 `key_risks`의 `化` 1건은 일시적 LLM 표본 편차로 보임.
+- **P37 7차**: 원본에 CJK 7자 혼입(3764행 전력·공용사업 관련 2자, 3814행 지수 하락 관련 2자, 3849행 정책 관련 3자) → 순수 한국어 재작성.
+  - ★ **검증 함정 재확인**: 1차 재작성 후 CJK 2자 잔존 → 2차 전체 스캔에서 발견하고 재수정. **CJK 검증은 1회가 아니라 본문 전체 대상으로 재확인할 것** (11-13 사례와 동일 패턴).
+- **P37 확장 실증 후속 확인 (11-16 발견분)**: `trade-pipeline/logs/` 최근 산출물 6건(`full_report_20261118_1953.md`, `2026-11-18.json`, `report_20261118_1951.md`, `full_report_20261117_1845.md`, `report_20261117_1848.md`, `2026-11-17.json`) 전수 CJK 스캔 → **전부 0건**. 11-12 `key_risks`의 1자 1건은 일시적 LLM 표본 편차로 보임.
 - audit 7종 전항목 통과: wikilink 0 (91 .md) / markdown-link P11 0 / index-md registered **93 = actual 93** (dead 0, REAL MISSING 0) / tag taxonomy 199, used 143, Unknown 0 / logs-index broken 0 notref 0 covered 13 / **stale 57 / no_date_operational 0 / no_date_immutable 23** (11-16 기준선 완전 일치) / dup-updated 0 (189p). `git diff --check` 통과.
 - 조치: `LOG.md` frontmatter `updated: 2026-11-17` → `2026-11-18` + 11-18 브리핑 섹션 추가 (python 인서트, anchor `## 2026-11-18 (수) 19:21` — 18:00 브리핑이 19:21 파이프라인 로그보다 **앞**에 오도록 순서 정정).
-  - ⚠ python 인서트로 CJK 잔존 2자(`拖累`)를 1차 놓쳤으나, **같은 스크립트에서 바로 CJK 검증**하므로 즉각 발견. 이 순서(작성→CJK 검증→수정→재검증)를 계속 유지할 것.
+  - ⚠ python 인서트로 CJK 잔존 2자를 1차 놓쳤으나, **같은 스크립트에서 바로 CJK 검증**하므로 즉각 발견. 이 순서(작성→CJK 검증→수정→재검증)를 계속 유지할 것.
 - 커밋: logs `47565d7` (2026/2026-11-18-2100.md 신규 + index.md 행 추가, 기준 행 `|| 11-18 02:00` prefix 복사, cat -A prefix 일치, triple-pipe 0) / parent `ffc0ccb` (LOG.md + submodule pointer bump). push `3ca387c..ffc0ccb`.
 - 교훈: (1) P19 재발 후 2일 만에 0건 복귀 — 재발/재차 차이는 임의 일자 단위이므로 **판별을 매 실행 독립 수행**하는 것이 원칙. (2) P37 재작성은 1회 검증으로 부족 — 항상 전체 본문 재스캔. (3) P36 7일 연속 구조적 결함 — 근본 조치(toolset에 `file` 추가 + 프롬프트에 기록 단계) 승인 여부 사용자 확인 필요.
 
@@ -125,7 +142,7 @@
   - index.md 내 서브모듈 경로 링크(`(logs/`, `(subagents-library/`) 0건, footer line 144, 파일 끝 개행 정상.
   - **★ 교훈**: P19는 재발 후 즉시 재차 차단되는 게 아니라 일자 단위로 임의 변동한다. "재발 후 즉시 조치가 원칙"이 아니라 "3단계 판별을 매 실행 독립 수행"이 원칙. 11-16 노트의 재발 사례가 다음 날 0건으로 돌아왔다는 점이 재발 배제 아님을 다시 실증.
 - **P36 6차 재현** (6거래일 연속): 18:00 브리핑 크론 `2916cc9c2ceb`이 `2026-11-17_18-17-59.md` 산출(18:17)했으나 `LOG.md` mtime은 11-16 20:03 고정 → 수동 백필. 브리핑 크론 `enabled_toolsets` = `['terminal','search','web']` — `write_file`/`patch`/`read_file` 전무 → **근본 조치 미적용(보고만)**.
-- **P37 6차**: 원본 `## Response`(3711~3853행)에 **CJK 7자** 혼입 — 3722행 `美国的对中 AI칩 접근`(`对中` 2자), 3782행 `合리적，收获 가능성`(`收获` 2자), 3842행 `AI 버블 估值 재설정 시험대`(`估值` 2자) → 순수 한국어 재작성 후 **CJK 0건 검증** (전체 LOG.md 대상). **★ 교훈: CJK 혼입 건수가 2→7자로 증가** — 원본 오염 크기는 매번 다르므로 1~2자만 검사해선 안 되고 항상 전체 본문 문자 스캔.
+- **P37 6차**: 원본 `## Response`(3711~3853행)에 **CJK 7자** 혼입 — 3722행 대중 AI칩 접근 관련 3자, 3782행 합리적·수익 실현 관련 2자, 3842행 AI 버블 밸류에이션 재설정 관련 2자 → 순수 한국어 재작성 후 **CJK 0건 검증** (전체 LOG.md 대상). **★ 교훈: CJK 혼입 건수가 2→7자로 증가** — 원본 오염 크기는 매번 다르므로 1~2자만 검사해선 안 되고 항상 전체 본문 문자 스캔.
 - audit 7종 전항목 통과: wikilink 0 (91 .md) / markdown-link P11 0 / index-md **registered 93 = actual 93**, REAL MISSING 0 / tag taxonomy 199·used 143·Unknown 0 / logs-index broken 0 notref 0 covered 13 / **stale 57 / no_date_operational 0 / no_date_immutable 23** (11-16 기준선과 완전 일치 → 스크립트 로직 정상) / dup-updated 0 (188페이지).
 - P18 스캔(`^|- `) wiki 전체 0건, 스킬 references 0건, `logs/index.md` triple-pipe 0건. `git diff --check` 통과.
 - logs/index.md: November 섹션 기존 확인 → 기준 행 `|| 11-17 06:00` prefix 복사 후 python 인서트(삽입 위치 line 12). `cat -A` prefix 일치 + triple-pipe 0건 + `git diff --check` 통과 + logs-index 재감사 broken=0/notref=0.
@@ -141,8 +158,8 @@
   - **★ 교훈 ②**: 외부 프로세스가 index.md를 수정할 때 **파일 끝 개행을 보장하지 않는다**. `\ No newline at end of file` 증상 확인 → 복구 시 개행을 명시적으로 정리할 것.
   - **★ 교훈 ③**: 새 파일 생성 크론 + index 자동등록 크론이 결합하면 P19 + PAT B 형식 불일치가 동시에 발생. 복구 시 반드시 해당 섹션의 정식 형식으로 재등록 (단순 삭제는 REAL MISSING 유발).
 - **P36 5차 재현**: 18:00 브리핑 크론 `2916cc9c2ceb`이 `2026-11-16_18-07-17.md` 산출했으나 `LOG.md` mtime은 11-13 20:01 고정 → 수동 백필. 브리핑 크론 `enabled_toolsets` = `['terminal','search','web']` (jobs.json 실측) — `write_file`/`patch`/`read_file` 전무 → **근본 조치 미적용(보고만)**.
-- **P37 5차**: 원본 `## Response`(3711~3857행)에 **CJK 2자**(`租金`, 3727행 `(@"租金")`) 혼입 → 순수 한국어 재작성 후 **CJK 0건 검증** (전체 LOG.md 대상).
-- **P37 확장 실증**: `trade-pipeline/logs/portfolio/2026-11-12.json`의 `key_risks`에 `化` 1자 잔존(`장기化による`) — 11-13/11-16 JSON은 CJK 0건. → **파이프라인 LLM 출력 단계에 CJK 스캔 QA 적용 필요** (매크로 리포트는 QA 통과, 포트폴리오 JSON만 미적용).
+- **P37 5차**: 원본 `## Response`(3711~3857행)에 **CJK 2자**(임대료 표기 2자, 3727행 인용부) 혼입 → 순수 한국어 재작성 후 **CJK 0건 검증** (전체 LOG.md 대상).
+- **P37 확장 실증**: `trade-pipeline/logs/portfolio/2026-11-12.json`의 `key_risks`에 1자 잔존(장기화 관련 한자) — 11-13/11-16 JSON은 CJK 0건. → **파이프라인 LLM 출력 단계에 CJK 스캔 QA 적용 필요** (매크로 리포트는 QA 통과, 포트폴리오 JSON만 미적용).
 - audit 7종 전항목 통과: wikilink 0 (91 .md) / markdown-link P11 0 / index-md **registered 93 = actual 93**, REAL MISSING 0 / tag taxonomy 199·used 143·Unknown 0 / logs-index broken 0 notref 0 covered 13 / **stale 57 / no_date_operational 0 / no_date_immutable 23** (11-13 기준선 57/0/22와 stale 완전 일치, immutable +1 = 신규 `raw/2026-W46` 초안 — 스크립트 버그 아님) / dup-updated 0 (184페이지).
 - P18 스캔(`^|- `) wiki 전체 0건. `git diff --check` 통과.
 - logs/index.md: November 섹션 기존 확인 → 기준 행 `|| 11-13 21:00` prefix 복사 후 python 인서트(삽입 위치 line 12). `cat -A` prefix 일치 + triple-pipe 0건 + `git diff --check` 통과 + logs-index 재감사 broken=0/notref=0.
@@ -152,8 +169,8 @@
 ## 2026-11-13 (21:00 KST) — P36 4차 재현 + P37 CJK 6자 혼입 (11-13 브리핑 LOG.md 백필) + audit 7종 통과 + push 성공
 
 - **P36 4차 재현**: 18:00 브리핑 크론 `2916cc9c2ceb`이 `2026-11-13_18-20-43.md` 산출했으나 `LOG.md` mtime은 11-12 20:01 고정 → 수동 백필 (11-06/09/10/11/12에 이어 5일 연속).
-- **P37 4차**: 원본 `## Response`(3711~3846행)에 **CJK 6자 혼입**(`预`/`期`/`寿`/`险`/`広`/`化`) → 순수 한국어 재작성 후 **CJK 0건 검증**.
-- ★ **재작성 시 주의(이번 실전)**: 원본 `寿险`(생명보험)조차 한국어 표기가 아니라 한자 혼입 형태였음 → 재작성을 기계적 치환이 아니라 **한국어 재진술**로 해야 한다. 1차 재작성에서 `寿险`를 그대로 옮겨 CJK 2자 잔존 → 2차 검증에서 발견·`생명보험`으로 교체. **CJK 0건 검증은 반드시 백필 직후 1회만 하지 말고, 본문 전체(기존 섹션 포함)로 돌려 재확인할 것.**
+- **P37 4차**: 원본 `## Response`(3711~3846행)에 **CJK 6자 혼입**(각각 1자 — 기대/예상/수명/위험/광고/변화 관련) → 순수 한국어 재작성 후 **CJK 0건 검증**.
+- ★ **재작성 시 주의(이번 실전)**: 원본의 생명보험 표기조차 한국어가 아니라 한자 혼입 형태였음 → 재작성을 기계적 치환이 아니라 **한국어 재진술**로 해야 한다. 1차 재작성에서 원본 표기를 그대로 옮겨 CJK 2자 잔존 → 2차 검증에서 발견 후 생명보험으로 교체.명보험`으로 교체. **CJK 0건 검증은 반드시 백필 직후 1회만 하지 말고, 본문 전체(기존 섹션 포함)로 돌려 재확인할 것.**
 - audit 7종 전항목 통과: wikilink 0 / markdown-link P11 0 / index-md registered 92 = actual 92 / tag taxonomy 199·Unknown 0 / logs-index broken 0 notref 0 covered 13 / **stale 57 / no_date_operational 0 / no_date_immutable 22** (11-12 기준선 57/0/22 완전 일치) / dup-updated 0.
 - P18 스캔(`^|- `) wiki 전체 0건. `git diff --check` 통과.
 - **P19 재감염 0건 9일 연속** (11-02~11-13, 주말 제외): working tree / HEAD / origin/main 모두 0, `git diff HEAD --stat -- index.md` 빈 결과, stash 없음 → 복구 경로 불필요.
