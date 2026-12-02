@@ -2,6 +2,19 @@
 
 누적 세션 노트. 각 항목은 (날짜, 발견, 적용) 형식.
 
+## 2026-12-01 (21:00 KST) — P19 재감염 0건 (3단계 판별) + P36 16차 (12-01 브리핑 백필, 원본 CJK 8자 제거) + stale 57/0/25 + audit 7종 통과 + push 성공
+- P19 3단계 판별: working tree 0 / HEAD 0 / origin/main 0 → **재감염 0건**. stash 비어 있음, branch main, working tree clean, `git diff HEAD --stat -- index.md` 빈 결과 → 복구 경로 불필요
+- audit 7종 전항목 통과: wikilink MD/WL/CD/BN/MDX 0 (95p) / markdown-link P11 0·broken 0 / **index-md registered 97 = actual 97**, dead link 0, REAL MISSING 0 / tag taxonomy 200·used 144·Unknown 0 / logs-index broken 0·notref 0·covered 13·ambiguous 0 / **stale 57 / no_date_operational 0 / no_date_immutable 25** / dup-updated 0건 (205p 스캔)
+  - stale 56→57 증가 1건 = `code/finviz-screener-parsing.md`가 2026-11-01 기준 30일 경과 진입. 신규 stale 발생으로 정상 (스크립트 버그 아님)
+- P18 파이프 오염(`^|- `) 스캔: wiki 0건 / skill references 0건 / logs/index.md triple-pipe 0건
+- **P36 16차 — 12-01 브리핑 백필**: 크론 `2916cc9c2ceb`이 `2026-12-01_18-03-17.md` 산출(18:03), LOG.md frontmatter `updated:`는 11-30 고정 → 미백필. 원본 `## Response`(3908~4043행) 한국어 재작성 백필, frontmatter `updated: 2026-12-01`
+  - **P37 — 원본 CJK 8자(어구 2개) 혼입 확인**: 경제학 관련 4자 어구 1개(3948행), 리뷰 태그 관련 4자 어구 1개(3975행) → 한국어 구어로 대체. **P37 항목 5 준수 — 서술형으로만 기술**(감지된 한자를 예시 인용하지 않음)
+  - **P39 검증 — 신규 로그 파일 U+FFFD 0건**: `write_file` 응답 `verified: true`였지만 별도 확인(`s.count('\ufffd')` = 0) → 이상 없음. write_file 후 U+FFFD 검사는 계속 유지
+  - CJK + U+FFFD 병행 검증: LOG.md 전체 / logs/index.md / 신규 로그 `logs/2026/2026-12-01-2100.md` 모두 0건. `git diff --check` 통과, frontmatter `yaml.safe_load` 정상
+- **logs/index.md — 12월 섹션 신설(P30/P32 실전)**: 새 달 첫 로그이므로 `### December` 섹션을 `### November` **헤더 앞에** 삽입(데이터 행이 아닌 월 헤더 기준 — 헤더-섹션 순서 역전 방지). 기준 행 `|| 11-30 21:00` prefix를 앞 2바이트로 복사(P36 함정: `index('|',2)` 추출 금지) 후 새 행 작성. `cat -A` 형제 행 prefix 일치 + triple-pipe 0건 + `git diff --check` 통과 + logs-index 감사 broken 0/notref 0
+- 커밋: logs `0a389b9` (master) / parent `44781ca` (main) — 둘 다 push 완료, origin 반영 확인 (`git show origin/main:LOG.md` / `origin/master:index.md`로 검증)
+- 미해결(보고): P36 구조적 결함(브리핑 크론 toolset에 파일 쓰기 도구 부재 — 근본 미해결, 매일 수동 백필)
+
 ## 2026-11-30 (21:00 KST) — P19 재발(committed+push 변형, 11-02 이후 28일 연속 종료) + P36 15차 (11-30 브리핑 백필, 원본 CJK 4자 제거) + stale 56/0/25 + audit 7종 통과 + push 성공
 - **P19 재발 — committed+push 변형**: `hermes-config-sync` 크론 커밋 `4314340`(2026-11-29 13:30 KST)이 index.md footer 뒤에 rogue 1건(빈 줄 + PAT A 등록행) 삽입 후 push 완료. 3단계 판별: working tree 1 / HEAD 1 / origin/main 1 → committed 변형
   - 오염 커밋 diff = rogue 2줄뿐(정식 수정 0건) → parent `1669d25`는 '자동 추가' 0건(청정) 확인 후 `git show 4314340^:index.md > index.md` **parent 복원 경로** 적용
