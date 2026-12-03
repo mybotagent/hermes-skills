@@ -2,6 +2,19 @@
 
 누적 세션 노트. 각 항목은 (날짜, 발견, 적용) 형식.
 
+## 2026-12-02 (21:00 KST) — P19 재감염 0건 (3단계 판별) + P36 17차 (12-02 브리핑 백필, 원본 CJK 7자 제거) + stale 57/0/25 완전 일치 + audit 7종 통과 + push 성공
+- P19 3단계 판별: working tree 0 / HEAD 0 / origin/main 0 → **재감염 0건**. stash 비어 있음, branch main, working tree clean, `git diff HEAD --stat -- index.md` 빈 결과 → 복구 경로 불필요
+- audit 7종 전항목 통과: wikilink MD/WL/CD/BN/MDX 0 (95p) / markdown-link P11 0·broken 0 / **index-md registered 97 = actual 97**, dead 0, REAL MISSING 0 / tag taxonomy 200·used 144·Unknown 0 / logs-index broken 0·notref 0·covered 13·ambiguous 0 / **stale 57 / no_date_operational 0 / no_date_immutable 25** (12-01 기준선 완전 일치) / dup-updated 0건 (206p) / auto-fill operational 0건
+- P18 파이프 오염(`^|- `) 스캔: wiki 0건 / skill references 0건 / logs/index.md triple-pipe 0건
+- **P36 17차 — 12-02 브리핑 백필**: 크론 `2916cc9c2ceb`이 `2026-12-02_18-28-09.md` 산출(18:28), LOG.md frontmatter `updated:`는 12-01 고정 → 미백필. 원본 `## Response`(3908~4015행) 한국어 재작성 백필, frontmatter `updated: 2026-12-02`
+  - **P37 — 원본 CJK 7자(어구 3개) 혼입 확인**: 해상 공격 관련 2자 · 인용자료 관련 3자 · 국내 주식 관련 2자 → 한국어 구어로 대체. **P37 항목 5 준수 — 서술형으로만 기술**(감지된 한자 예시 인용 없음)
+  - **P39 검증 — 신규 로그 파일 U+FFFD 0건**: `write_file` 응답 `verified: true`였지만 별도 확인(`s.count('\ufffd')` = 0) → 이상 없음. write_file 후 U+FFFD 검사는 계속 유지
+  - CJK + U+FFFD 병행 검증: LOG.md 전체 / logs/index.md / 신규 로그 `logs/2026/2026-12-02-2100.md` 모두 0건. `git diff --check` 통과, frontmatter `yaml.safe_load` 정상
+- **logs/index.md — 12월 섹션 기존 확인(P30/P32)**: `### December` 섹션이 이미 존재(12-01 실행이 신설) → 신설 불필요. 기준 행 `|| 12-01 21:00` prefix를 앞 2바이트로 복사(P36 함정: `index('|',2)` 추출 금지) 후 새 행 작성. 삽입 위치 line 10, `cat -A` 형제 행 prefix 일치 + triple-pipe 0건 + `git diff --check` 통과 + logs-index 감사 broken 0/notref 0
+- 부수 확인: 브리핑 크론 `2916cc9c2ceb`의 `enabled_toolsets` 재확인 → `['terminal','search','web']` 3개뿐, 파일 쓰기 도구 여전히 부재 (P36 근본 결함 미해결). 버전 체크 크론 `b05629511dd9` 산출물(09:00) 확인 — v0.23.5 최신·업데이트 불필요, 디스크 83% 사용·state.db 1.4GB·메모리 압박이 신규 관측. trade-pipeline 포트폴리오 JSON 2026-11-27~12-02 4건 CJK 0건
+- 커밋: logs `9dc943e` (master, push `0a389b9..9dc943e`) / parent `274c0bc` (main, push `44781ca..274c0bc`) — origin 반영 확인 (`git show origin/main:LOG.md` / `origin/master:index.md`)
+- 미해결(보고): P36 구조적 결함(브리핑 크론 toolset에 파일 쓰기 도구 부재 — 매일 수동 백필), 시스템 자원 압박(디스크 83%, state.db 1.4GB → 단독 세션에서 `hermes sessions optimize-storage` 필요)
+
 ## 2026-12-01 (21:00 KST) — P19 재감염 0건 (3단계 판별) + P36 16차 (12-01 브리핑 백필, 원본 CJK 8자 제거) + stale 57/0/25 + audit 7종 통과 + push 성공
 - P19 3단계 판별: working tree 0 / HEAD 0 / origin/main 0 → **재감염 0건**. stash 비어 있음, branch main, working tree clean, `git diff HEAD --stat -- index.md` 빈 결과 → 복구 경로 불필요
 - audit 7종 전항목 통과: wikilink MD/WL/CD/BN/MDX 0 (95p) / markdown-link P11 0·broken 0 / **index-md registered 97 = actual 97**, dead link 0, REAL MISSING 0 / tag taxonomy 200·used 144·Unknown 0 / logs-index broken 0·notref 0·covered 13·ambiguous 0 / **stale 57 / no_date_operational 0 / no_date_immutable 25** / dup-updated 0건 (205p 스캔)
