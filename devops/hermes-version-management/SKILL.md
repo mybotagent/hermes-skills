@@ -307,6 +307,64 @@ for t in ['title_generation','web_extract','compression']:
 - config는 mtime-keyed 캐시(`config_cache_version`)라 재시작 없이 다음 로드부터 반영됨.
 - `auxiliary.compression`은 실패 시 deterministic fallback marker로 대체 → 세션은 안 죽지만 압축 품질 저하 + 타이틀/web_extract/vision 보조작업 전체 실패로 이어짐.
 
+## 🔧 보조 모델 첫 호출 401 — `providers.*` 에 `key_env` 없음 (2026-12-04 발견·수정)
+
+**doctor가 잡지 않고, 첫 호출만 실패하는 조용한 결함.** 2026-12-03 보고서에서 "첫 호출 401"로
+기록됐으나 원인 규명 후 2026-12-04에 실제 수정 완료.
+
+**증상**: 신규 프로세스의 **첫 번째** `call_llm`만 401 (`authorized_error` code 1004:
+"Please carry the API secret key in the 'Authorization' field"), 2번째부터는 성공.
+→ task 종류와 무관. `title_generation` / `vision` / `triage_specifier` 중 **어떤 task든 첫 호출이 실패**.
+
+**근본 원인**: `providers.minimax` 항목이 `api_key: ''` 이고 `key_env`/`api_key_env`/`key_cmd` 도 없음.
+`_named_custom_api_key()` (auxiliary_client.py) 의 해석 순서는
+credential pool → key_cmd → inline api_key → key_env → `"no-key-required"`.
+신규 프로세스에서는 credential pool이 아직 warm되지 않아 placeholder(`no-key-required`)가
+그대로 wire에 실려 401 → **첫 호출 실패 → 이후 호출은 warm된 pool을 쓰므로 성공**.
+
+**판별 (task 순서를 바꿔 재현)**:
+```bash
+cd ~/.hermes/hermes-agent && PYBIN=~/.hermes/tools/python-3.14.9+20261021-linux-x64/bin/python3
+set -a; . ~/.hermes/.env; set +a
+$PYBIN -c "
+import os,sys,glob
+sys.path.insert(0,'/home/ubuntu/.hermes/hermes-agent')
+os.environ['HERMES_HOME']='/home/ubuntu/.hermes'
+for d in glob.glob('/home/ubuntu/.hermes/cache/uv/archive-v0/*/'):
+    if os.path.exists(os.path.join(d,'ruamel')):
+        sys.path.insert(0,d); break
+from agent.auxiliary_client import call_llm
+# task를 바꿔가며 호출 → 어느 task든 첫 호출이 실패하면 credential 해석 문제
+for t in ['vision','title_generation','triage_specifier']:
+    try:
+        call_llm(task=t, messages=[{'role':'user','content':'Reply OK'}], max_tokens=16); print(t,'SUCCESS')
+    except Exception as e:
+        print(t,'FAIL',type(e).__name__,str(e)[:70])
+"
+```
+stderr에 `resolve_provider_client: named custom provider 'minimax' has no resolvable api_key —
+request will be sent with placeholder no-key-required` 가 찍히면 확정.
+
+**수정** (Hermes가 안내하는 정식 처방 — `custom_entry_pool._warn_withheld_builtin_key`의 remedy):
+```bash
+hermes config set providers.<name>.key_env <ENV_VAR_NAME>
+# 예: hermes config set providers.minimax.key_env MINIMAX_API_KEY
+```
+`hermes config set`은 "not a recognized config key" 경고를 내지만 **저장은 정상**.
+
+**검증 (새 프로세스 3회 반복 — 1회만 돌리면 놓친다)**:
+위 판별 스크립트를 **신규 프로세스 3회** 실행 → 매회 첫 호출이 SUCCESS면 확정.
+기존 프로세스의 warm pool이 가려서 1회로는 통과로 오판할 수 있다.
+
+**함정**:
+- `model.provider` = `custom:minimax`이고 `model.api_key`는 정상인데도 aux는 실패한다 —
+  aux는 `auxiliary.<task>`와 `providers.<name>`를 **별도로** 읽는다.
+- `.env`를 `set -a; . ~/.hermes/.env`로 sourcing해도 401이 남는다 → env에 키가 있어도
+  해석 순서상 key_env가 pool보다 뒤이기 때문이다.
+- `session_search` / `skills_hub` / `web_extract` / `compression` 은 첫 호출 실패해도
+  fallback이 있어 사용자 눈에 안 띈다. `title_generation`처럼 실패해도 조용히 넘어가는
+  태스크가 실질적 피해가 크다 (세션 제목이 LLM 미생성).
+
 ## 🔎 upstream/main behind 카운트를 경보로 오해하지 말 것 (2026-11-24 실측)
 
 `git rev-list --count HEAD..refs/remotes/upstream/main` 은 **미출시 개발 커밋**을 센다.
