@@ -2,6 +2,17 @@
 
 누적 세션 노트. 각 항목은 (날짜, 발견, 적용) 형식.
 
+## 2026-12-04 (21:00 KST) — P19 재감염 0건 (3단계 판별) + P36 19차 (12-04 브리핑 백필, 원본 CJK 2자 제거) + stale 57/0/25 완전 일치 + audit 7종 통과 + push 성공
+- P19 3단계 판별: working tree 0 / HEAD 0 / origin/main 0 → **재감염 0건** (11-02 이후 3일 연속). stash 비어 있음, branch main, working tree clean, `git diff HEAD --stat -- index.md` 빈 결과 → 복구 경로 불필요. index.md footer 위치(148행) 정상, rogue 블록 없음
+- audit 7종 전항목 통과: wikilink MD/WL/CD/BN/MDX 0 (95p) / markdown-link P11 0·broken 0 / **index-md registered 97 = actual 97**, dead 0, REAL MISSING 0 / tag taxonomy 200·used 144·Unknown 0 / logs-index broken 0·notref 0·covered 13·ambiguous 0 / **stale 57 / no_date_operational 0 / no_date_immutable 25** (12-03 기준선 완전 일치) / dup-updated 0건 (208p)
+- P18 파이프 오염(`^|- `) 스캔: wiki 0건 / skill references 0건 / logs/index.md triple-pipe 0건
+- **P36 19차 — 12-04 브리핑 백필**: 크론 `2916cc9c2ceb`이 `2026-12-04_18-06-14.md` 산출(18:06), LOG.md frontmatter `updated:` = 2026-12-03 → 12-04 브리핑 미백필 → 원본 `## Response`(3908~3957행) 한국어 재작성 백필, frontmatter `updated: 2026-12-04`
+  - **P37 — 원본 Response 영역 CJK 2자(어구 1개) 혼입 확인**: 의회 청문 관련 2자 → 한국어로 대체. **P37 항목 5 준수 — 서술형으로만 기술**(감지된 한자 예시 인용 없음)
+  - **P37 4항 재확인 — 신규 로그 파일 작성 중 자체 CJK 1회 생성**: 신규 로그 `2026-12-04-2100.md` 초안에서 CJK 2자 어구가 새로 생겨 신규 파일 검증에서 발견 → 한국어로 교체 후 0건. **P37 검증 범위가 신규 로그 파일 본문에도 적용됨을 재확인** (11-26 P39 사례와 동일 유형)
+- **P39 검증 — 신규 로그 파일 U+FFFD 0건**: `write_file` 응답 `verified: true`였지만 별도 확인(`s.count('\ufffd')` = 0)
+- logs/index.md 행 추가: December 섹션 존재 확인 → 기준 행 `|| 12-03 21:00` prefix 복사 후 python 인서트(line 10). `cat -A` prefix 일치 + triple-pipe 0건 + `git diff --check` 통과
+- 커밋: logs `26a8e2b` (master, push 성공) / parent wiki `2933b1c` (main, push 성공). 위키 본문 변경은 LOG.md 1건뿐 (frontmatter + 신규 섹션)
+
 ## 2026-12-03 (21:00 KST) — P19 재감염 0건 (3단계 판별) + P36 18차 (12-03 브리핑 백필, 원본 CJK 14자 제거) + stale 57/0/25 완전 일치 + audit 7종 통과 + push 성공
 - P19 3단계 판별: working tree 0 / HEAD 0 / origin/main 0 → **재감염 0건**. stash 비어 있음, branch main, working tree clean, `git diff HEAD --stat -- index.md` 빈 결과 → 복구 경로 불필요. index.md footer 위치(148행) 정상, rogue 블록 없음
 - audit 7종 전항목 통과: wikilink MD/WL/CD/BN/MDX 0 (95p) / markdown-link P11 0·broken 0 / **index-md registered 97 = actual 97**, dead 0, REAL MISSING 0 / tag taxonomy 200·used 144·Unknown 0 / logs-index broken 0·notref 0·covered 13·ambiguous 0 / **stale 57 / no_date_operational 0 / no_date_immutable 25** (12-02 기준선 완전 일치) / dup-updated 0건 (207p)
