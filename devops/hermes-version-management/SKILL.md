@@ -365,6 +365,50 @@ hermes config set providers.<name>.key_env <ENV_VAR_NAME>
   fallback이 있어 사용자 눈에 안 띈다. `title_generation`처럼 실패해도 조용히 넘어가는
   태스크가 실질적 피해가 크다 (세션 제목이 LLM 미생성).
 
+## 🔐 npm audit 취약점 doctor 이슈 — 로컬 수정 금지, upstream 릴리스 대기 (2026-12-07 발견)
+
+**doctor가 `npm vulnerabilities` 항목을 Raise해도 cron에서 아무것도 하지 말 것.**
+
+doctor의 `_audit_one()`(`hermes_cli/doctor_tools.py`)가 명시하는 설계:
+> "Every row here audits a tree whose versions come from a COMMITTED lockfile … so a local `audit --fix`
+> never persists — the next update's deterministic install restores the pinned (vulnerable) versions
+> and the finding reappears. The durable remedy in every case is a lockfile bump on main … the doctor
+> therefore never prescribes a local mutating fix command."
+
+→ **로컬 `npm audit fix` / `pnpm update` 는 무의미하다.** `hermes update`가 커밋된 lockfile 그대로 재설치한다.
+
+**판정 절차 — "이게 우리 환경의 문제인가, upstream의 문제인가"를 구분**:
+```bash
+cd ~/.hermes/hermes-agent
+# ① 실제 advisoryseverity 확인 (root/web/ui-tui 모두 동일 워크스페이스 트리)
+pnpm audit --json 2>/dev/null | python3 -c "
+import json,sys
+d=json.load(sys.stdin)
+print(d['metadata']['vulnerabilities'])
+for v in d['advisories'].values():
+    if v['severity'] in ('critical','high'):
+        print(v['severity'], v['module_name'], v.get('patched_versions'), (v.get('title') or '')[:60])
+"
+# ② 수정 커밋이 upstream/main에만 있는지 확인 (로컬 HEAD에 있으면 이미 반영됨)
+git log --oneline -5 refs/remotes/upstream/main -- pnpm-lock.yaml
+git merge-base --is-ancestor <sha> HEAD && echo "IN local" || echo "NOT in local"
+```
+`git merge-base --is-ancestor` 결과가 **NOT in local** → **upstream 릴리스 대기 사항**. 다음 stable 릴리스에서 자동 해소.
+→ cron은 **보고만** 한다. 로컬 수정 금지.
+
+**실측 (2026-12-07)**: `critical 1 + high 26 + moderate 7` (34 advisories).
+critical = `cross-spawn` <7.1.0 (GHSA-ghv9-86vm-4v8m, Windows 배치파일 스폰 커맨드 인젝션).
+high = `react-router` <8.5.1 / `ws` <8.23.0 / `tar` <8.0.0 / `dompurify` <3.5.0.
+수정 커밋(`2453c09d68` tar→7.5.24, `67af8fd1a9` dompurify→3.5.0, cross-spawn 7.0.6→7.1.2)은
+**upstream/main에만 존재**하고 stable `v0.23.6` 태그에는 미포함 → 릴리스 대기.
+
+**doctor 이슈 건수가 늘었다고 신규 회귀로 오판하지 말 것**: 2026-12-07 기준 4건 → 5건으로 늘었으나,
+추가된 3건이 전부 npm audit 항목. `_check_npm_audit`는 v0.23.3부터 존재하므로 코드가 새로 생긴 게 아니라
+**advisory DB가 갱신되어 critical/high가 감지되기 시작한 것**. 회귀 판정 시 버전-diff를 볼 것.
+
+**주의 — `npm audit`(npm CLI)는 lockfile 없으면 ENOLOCK로 실패한다.** Hermes 저장소는 pnpm 워크스페이스이므로
+`npm audit`가 아니라 **`pnpm audit`**를 써야 한다. npm으로 조회하면 "취약점 0건"으로 잘못 판정된다.
+
 ## 🔎 upstream/main behind 카운트를 경보로 오해하지 말 것 (2026-11-24 실측)
 
 `git rev-list --count HEAD..refs/remotes/upstream/main` 은 **미출시 개발 커밋**을 센다.
