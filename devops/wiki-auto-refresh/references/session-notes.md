@@ -2,6 +2,18 @@
 
 누적 세션 노트. 각 항목은 (날짜, 발견, 적용) 형식.
 
+## 2026-12-07 (21:00 KST) — P19 재감염 1건 (committed+push 변형, hermes-config-sync 158e9c1) → footer truncate + W49 PAT B 재등록 + 끝 개행 복구 + P36 20차 (12-07 브리핑 백필, 원본 CJK 14자) + stale 58/0/26 + audit 7종 통과 + push 성공
+- **P19 재감염 (11-02 이후 4일 연속 0건 종료)**. 3단계 판별: working tree 1 / HEAD 1 / origin/main 1, `git diff HEAD --stat -- index.md` 빈 결과 → **committed+push 변형**. 오염 커밋 = `158e9c1 hermes-config-sync: 2026-12-06T05:30:04Z (wiki)` (05:30 자동 동기화가 `raw/2026-W49-weekly-recap-draft.md`를 footer 뒤 PAT A rogue 형식(자동 추가 라벨)으로 삽입 + 끝 개행 누락 = **P38 증상 2종 동시 발생**)
+- 오염 커밋 diff = index.md 2줄(rogue 추가분)뿐, 정식 수정 0건 → parent 복원 경로 적용 가능. 단 파일 실재 → 단순 삭제 시 REAL MISSING 유발 → **P38 따라 raw/ 섹션 정식 형식(PAT B)으로 재등록**
+- 복구: python 스크립트로 footer(`*Managed by Hermes Agent`) 이후 truncate → W48 행 바로 다음에 PAT B 행 삽입 → `rstrip('\n')+'\n'`으로 끝 개행 복구. 결과 `grep -c '자동 추가' index.md` = 0, index-md-audit REAL MISSING 0건
+- **P36 20차**: 브리핑 크론 `2916cc9c2ceb`이 `2026-12-07_18-24-22.md` 산출(18:24)했으나 LOG.md frontmatter `updated:` = 2026-12-04 → 미백필. 원본 `## Response`(3909~4045행) 확인 후 한국어로 전량 재작성 백필 + frontmatter updated → 2026-12-07
+- **P37 원본 CJK 14자**(어구 8개) → 재작성으로 0건. **재작성 중 CJK 1어구 자체 재발**(LOG.md 본문에 한자 어구 잔존) → 즉시 한국어로 교체 후 재검증. **신규 로그 파일에도 동일 잔존**(P37 항목 5 위반 — 감지된 한자를 예시 인용) → 서술형으로 재작성 후 CJK 0건
+- **P39 검증**: 신규 로그 파일(`logs/2026/2026-12-07-2100.md`) U+FFFD 0건 확인 — write_file `verified:true`여도 신규 파일은 반드시 검사
+- stale 기준선: 57/0/25 (12-04) → **58/0/26** (12-07). 신규 30일 경과 1건 + immutable +1(raw W49 신규 파일). 스크립트 버그 아님
+- audit 7종 전항목 통과(index-md registered 98 = actual 98, tag taxonomy 200·Unknown 0, logs-index broken 0/notref 0/covered 13, dup-updated 0/210p, wikilink BROKEN 0, markdown-link P11 0)
+- logs/index.md December 섹션 기존 확인 → 기준 행 `|| 12-04 21:00` prefix 복사 후 python 인서트(line 10), `cat -A` prefix 일치 + triple-pipe 0건 + `git diff --check` 통과
+- 커밋 logs `c711bb6` (master) / parent wiki `8e9ef99` (main). push 성공, 최종 판별 HEAD 0 / origin 0 / working tree 0
+
 ## 2026-12-04 (21:00 KST) — P19 재감염 0건 (3단계 판별) + P36 19차 (12-04 브리핑 백필, 원본 CJK 2자 제거) + stale 57/0/25 완전 일치 + audit 7종 통과 + push 성공
 - P19 3단계 판별: working tree 0 / HEAD 0 / origin/main 0 → **재감염 0건** (11-02 이후 3일 연속). stash 비어 있음, branch main, working tree clean, `git diff HEAD --stat -- index.md` 빈 결과 → 복구 경로 불필요. index.md footer 위치(148행) 정상, rogue 블록 없음
 - audit 7종 전항목 통과: wikilink MD/WL/CD/BN/MDX 0 (95p) / markdown-link P11 0·broken 0 / **index-md registered 97 = actual 97**, dead 0, REAL MISSING 0 / tag taxonomy 200·used 144·Unknown 0 / logs-index broken 0·notref 0·covered 13·ambiguous 0 / **stale 57 / no_date_operational 0 / no_date_immutable 25** (12-03 기준선 완전 일치) / dup-updated 0건 (208p)
