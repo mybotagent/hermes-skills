@@ -2,6 +2,21 @@
 
 누적 세션 노트. 각 항목은 (날짜, 발견, 적용) 형식.
 
+## 2026-12-08 (21:00 KST) — P19 재감염 0건 (3단계 판별) + P36 21차 (12-08 브리핑 백필, 원본 CJK 140자 제거) + 기존 섹션 CJK 잔존 1자 제거 + stale 62/0/26 + audit 7종 통과 + push 성공
+- **P19 3단계 판별**: working tree 0 / HEAD 0 / origin/main 0 → **재감염 0건** (12-07 재발 이후 재발 없음). stash 비어 있음, branch main, working tree clean, `git diff HEAD --stat -- index.md` 빈 결과 → 복구 경로 불필요. index.md footer 위치 정상, rogue 블록 없음
+- audit 7종 전항목 통과: wikilink MD/WL/CD/BN/MDX 0 (96p) / markdown-link P11 0·broken 0 / **index-md registered 98 = actual 98**, dead 0, REAL MISSING 0 / tag taxonomy 200·used 144·Unknown 0 / logs-index broken 0·notref 0·covered 13·ambiguous 0 / **stale 62 / no_date_operational 0 / no_date_immutable 26** / dup-updated 0건 (212p)
+- P18 파이프 오염(`^|- `) 스캔: wiki 0건 / skill references 0건 / logs/index.md triple-pipe 0건
+- **stale 기준선**: 12-07 58/0/26 → 이번 **62/0/26**. 신규 30일 경과 4건 = 2026-11-08 기준 페이지 4개(`infra/model-provider-policy.md`, `research/comparisons/llm-wiki-vs-rag.md`, `research/concepts/llm-wiki-pattern.md`, `research/entities/hermes-agent.md`)가 오늘 30일 경과 진입 — 날짜가 흐르며 신규 진입한 정상 변화이며 스크립트 버그가 아님. immutable 26은 12-07 기준선과 완전 일치
+- **P36 21차 — 12-08 브리핑 백필**: 크론 `2916cc9c2ceb`이 `2026-12-08_18-10-08.md` 산출(18:10), LOG.md frontmatter `updated:` = 2026-12-07 → 미백필 → 원본 `## Response`(3908~4013행) 한국어 전량 재작성 백필, frontmatter `updated: 2026-12-08`
+  - **P37 — 원본 CJK 140자**(어구 다수) 혼입 확인 → 한국어로 전량 재작성하여 0건. **P37 항목 5 준수 — 서술형으로만 기술**(감지된 한자 예시 인용 없음)
+  - **★ P37 항목 6 재확인 — 기존 섹션의 CJK 잔존 1자 발견 및 제거**: 12-08 09:00 버전 체크 섹션의 doctor 이슈 1번 항목에 한자 1자가 잔존해 있어 한국어 표현으로 교체. 백필 대상이 아닌 기존 섹션도 전체 스캔 대상임을 재확인
+  - **P37 항목 5 재발 — 신규 로그 파일 작성 중 감지된 한자를 예시 인용** → 서술형으로 재작성 후 CJK 0건
+- **P39 검증**: 신규 로그 파일(`logs/2026/2026-12-08-2100.md`) U+FFFD 0건 — write_file `verified:true`였음에도 신규 파일은 반드시 검사
+- CJK + U+FFFD 병행 검증: LOG.md 전체 / logs/index.md / 신규 로그 파일 모두 0건. `git diff --check` 통과, frontmatter `yaml.safe_load` 정상
+- **logs/index.md — 12월 섹션 기존 확인(P30/P32)**: `### December` 섹션 이미 존재 → 신설 불필요. 기준 행 `|| 12-07 21:00` prefix를 앞 2바이트로 복사(P36 함정: `index('|',2)` 추출 금지) 후 새 행 작성. 삽입 위치 line 10, `cat -A` 형제 행 prefix 일치 + triple-pipe 0건 + `git diff --check` 통과 + logs-index 감사 broken 0/notref 0
+- 커밋: logs `f2665eb` (master, push `c711bb6..f2665eb`) / parent wiki `ec85c69` (main, push `26214ba..ec85c69`) — origin 반영 확인 (`git show origin/main:LOG.md` 12-08 18:00 섹션 1건 / `origin/master:index.md` 12-08 행 1건)
+- 미해결(보고): P36 구조적 결함(브리핑 크론 toolset에 파일 쓰기 도구 부재 — 근본 미해결, 매일 수동 백필), 디스크 82% 사용·state.db 1.47GB(단독 세션에서 `hermes sessions optimize-storage` 필요)
+
 ## 2026-12-07 (21:00 KST) — P19 재감염 1건 (committed+push 변형, hermes-config-sync 158e9c1) → footer truncate + W49 PAT B 재등록 + 끝 개행 복구 + P36 20차 (12-07 브리핑 백필, 원본 CJK 14자) + stale 58/0/26 + audit 7종 통과 + push 성공
 - **P19 재감염 (11-02 이후 4일 연속 0건 종료)**. 3단계 판별: working tree 1 / HEAD 1 / origin/main 1, `git diff HEAD --stat -- index.md` 빈 결과 → **committed+push 변형**. 오염 커밋 = `158e9c1 hermes-config-sync: 2026-12-06T05:30:04Z (wiki)` (05:30 자동 동기화가 `raw/2026-W49-weekly-recap-draft.md`를 footer 뒤 PAT A rogue 형식(자동 추가 라벨)으로 삽입 + 끝 개행 누락 = **P38 증상 2종 동시 발생**)
 - 오염 커밋 diff = index.md 2줄(rogue 추가분)뿐, 정식 수정 0건 → parent 복원 경로 적용 가능. 단 파일 실재 → 단순 삭제 시 REAL MISSING 유발 → **P38 따라 raw/ 섹션 정식 형식(PAT B)으로 재등록**
