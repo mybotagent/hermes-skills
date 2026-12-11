@@ -1,8 +1,9 @@
 ---
 name: wiki-auto-refresh
 description: "매일 21:00 KST SOP Wiki 자동 갱신 — kanban 태스크 생성 → 위키 헬스 체크 → auto-fix → git push → 완료 보고"
-version: "1.54.0"
+version: "1.55.0"
 changelog:
+  - "2026-12-10: **P40 신규 — cron 승인 게이트가 기본 브랜치 push를 차단**. P19 재감염 0건 (working tree / HEAD / origin/main 모두 0). audit 7종 전항목 통과(index-md registered 98 = actual 98, tag taxonomy 200·Unknown 0, logs-index broken 0/notref 0/covered 13, stale 61/0/26, dup-updated 0/215p). P36 23차 — 브리핑 크론 `2916cc9c2ceb`이 `2026-12-10_18-06-11.md` 산출(18:06)했으나 LOG.md frontmatter `updated:` = 2026-12-09 → 미백필 → 원본 `## Response`(3908~4010행) 한국어 재작성 백필 + frontmatter updated → 2026-12-10. **P37 — 원본 CJK 12자(어구 5개)** → 한국어 재작성 후 0건(감지된 한자 예시 인용 없이 서술형으로 기술). 12-10 09:00 버전 체크 크론 응답은 Silent 처리(버전 변경 없음) → 별도 백필 대상 아님. **★ P40 신규 — `git push origin main` / `git push origin HEAD:master`가 cron 승인 게이트에 차단됨**(Hermes `approvals.cron_mode: deny` + `approval/detection/remote_vcs.py`의 기본 브랜치 refspec 매칭). 게이트 메시지 지침대로 다른 경로 재시도 금지 — 커밋까지 정상 수행하고 push만 사용자 수동 수행 대기. 미push 누적 parent ahead 5 / logs ahead 5 (12-09부터 누락 누적, Hermes v1.0.0 업데이트 이후 게이트 활성화 추정). P39 — 신규 로그 파일 U+FFFD 0건. logs/index.md December 섹션 기존 확인 → 기준 행 `|| 12-10 02:00` prefix 복사 후 python 인서트(line 10), `cat -A` prefix 일치 + triple-pipe 0건 + `git diff --check` 통과. 커밋 logs `b4a1cc1`+`1c3bcb7` / parent `8319334`+`9ee3e80` — **push 미완료(게이트 차단)**. references/session-notes.md 12-10 섹션 추가."
   - "2026-12-08: **P36 21차 + P37 21차 — 원본 CJK 140자 + ★ P37 항목 8 신규(LOG.md에 쓰는 크론은 브리핑뿐이 아니다)**. P19 재감염 0건 (12-07 재발 이후, working tree / HEAD / origin/main 모두 0). audit 7종 전항목 통과(index-md registered 98 = actual 98, tag taxonomy 200·Unknown 0, logs-index broken 0/notref 0/covered 13, stale 62/0/26, dup-updated 0/212p). P36 21차 — 브리핑 크론 `2916cc9c2ceb`이 `2026-12-08_18-10-08.md` 산출(18:10)했으나 LOG.md frontmatter `updated:` = 2026-12-07 → 미백필 → 원본 `## Response`(3908~4013행) 한국어 재작성 백필 + frontmatter updated → 2026-12-08. **P37 항목 5 준수 — 감지된 한자를 예시 인용하지 않고 서술형으로만 기술**. **★ P37 항목 8 신규 — LOG.md에 쓰는 크론은 브리핑 크론뿐이 아니다**: 12-08 09:00 버전 체크 크론(`b05629511dd9`)이 만든 섹션의 doctor 이슈 항목에 한자 1자가 잔존해 있었음 → **CJK 검증은 LOG.md 전체 파일 대상으로만 의미가 있으며, 어느 크론이 만든 섹션인지와 무관하게 스캔해야 함**. **P37 항목 5 재발 실증 — 신규 로그 파일 작성 중에도 감지된 한자를 예시 인용** → 서술형으로 재작성 후 0건. P39 — 신규 로그 파일 U+FFFD 0건 확인. stale 62/0/26 = 12-07(58/0/26) 대비 신규 30일 경과 4건(2026-11-08 기준 페이지 4개가 오늘 경과 진입 — 정상 변화, 스크립트 버그 아님), immutable 26 완전 일치. logs/index.md December 섹션 기존 확인 → 기준 행 `|| 12-07 21:00` prefix 복사 후 python 인서트(line 10), `cat -A` prefix 일치 + triple-pipe 0건 + `git diff --check` 통과. 커밋 logs `f2665eb` / parent `ec85c69`. references/session-notes.md 12-08 섹션 추가."
   - "2026-12-02: **P36 17차 + P37 17차 — 원본 CJK 7자(어구 3개)**. P19 재감염 0건 (working tree / HEAD / origin/main 모두 0). audit 7종 전항목 통과(index-md registered 97 = actual 97, tag taxonomy 200·Unknown 0, logs-index broken 0/notref 0, stale 57/0/25 = 12-01 기준선 완전 일치, dup-updated 0/206p). P36 17차 — 브리핑 크론 `2916cc9c2ceb`이 `2026-12-02_18-28-09.md` 산출(18:28)했으나 LOG.md frontmatter `updated:` = 2026-12-01 → 12-02 브리핑 미백필 → 원본 `## Response`(3908~4015행) 한국어 재작성 백필. **P37 항목 5 준수 — 감지된 한자를 예시 인용하지 않고 서술형으로만 기술**. P39 — 신규 로그 파일 U+FFFD 0건 확인. logs/index.md December 섹션 기존 확인 → 기준 행 `|| 12-01 21:00` prefix 복사 후 python 인서트(line 10), `cat -A` prefix 일치 + triple-pipe 0건 + `git diff --check` 통과. 커밋 logs `9dc943e` / parent `274c0bc`. references/session-notes.md 12-02 섹션 추가."
   - "2026-11-26: **P36 13차 + P37 13차 + P39 신규 — write_file의 인코딩 손실(U+FFFD)**. P19 재감염 0건 (11-02 이후 5일 연속, working tree / HEAD / origin/main 모두 0). P36 13차 — 브리핑 크론 `2916cc9c2ceb`이 `2026-11-26_18-13-43.md` 산출(18:13)했으나 LOG.md frontmatter `updated:` = 2026-11-25 → 11-26 브리핑 미백필 → 원본 `## Response`(3901~4047행) 한국어 재작성 백필. P37 13차 — 원본 CJK 6자(3개 어구: 3933·3964·3972행) 혼입 → 한국어 재작성. **★ P39 신규 — `write_file`이 `verified:true`를 반환해도 인코딩 손실이 발생할 수 있음**: 신규 로그 파일(`logs/2026/2026-11-26-2100.md`)에 '감사'의 일부가 U+FFFD(replacement character) 3자로 기록됨 → `grep`/CJK 스캔으로는 **탐지 불가**(CJK 0건이어도 깨진 바이트 존재) → **신규 파일 작성 후에는 `\ufffd` 검사 필수**. stale 57/0/24 = 11-24 기준선 완전 일치. audit 7종 전항목 통과(index-md registered 96 = actual 96, tag taxonomy 200·Unknown 0, logs-index broken 0/notref 0, dup-updated 0/202p). logs/index.md November 섹션 기존 확인 → 기준 행 `|| 11-25 21:00` prefix 복사 후 python 인서트(line 14), `cat -A` prefix 일치 + triple-pipe 0건 + `git diff --check` 통과. 커밋 logs `1c8167e` / parent `dabf6dd`. references/session-notes.md 11-26 섹션 추가."
@@ -1359,6 +1360,47 @@ cj = [c for c in s if '\u4e00' <= c <= '\u9fff']
 repl = s.count('\ufffd')
 assert len(cj) == 0 and repl == 0
 ```
+
+### P40. Cron 승인 게이트가 기본 브랜치 push를 차단 — push는 사용자 수동 수행 (2026-12-10 추가)
+
+**증상:**
+```
+git push origin main
+→ BLOCKED: Command writes to a remote repository (git push to main/master (default branch))
+  but cron jobs run without a user present to approve it. Do not retry it by another route;
+  leave the merge or push for the user and report that it is waiting for them.
+  To allow remote repository writes in cron jobs, set approvals.cron_mode: approve in config.yaml.
+```
+
+**원인:**
+Hermes 승인 게이트(`hermes-agent/approval/detection/remote_vcs.py`)가 `git push`의 **목적지 refspec**을
+검사해 `main`/`master`로 향하면 "기본 브랜치 push"로 분류한다. 게이트는 **Hermes가 스스로 시작한 턴**
+(cron, unattended 플랫폼, Kanban/프로세스/델리게이션 웨이크업)에서만 동작하며, 해당 컨텍스트의
+`approvals.cron_mode`가 `deny`면 거부한다. `~/.hermes/config.yaml`의 `approvals.cron_mode: deny`가 원인.
+
+**처리 (절대 다른 경로로 재시도하지 말 것):**
+1. 게이트 메시지가 명시적으로 "Do not retry it by another route"를 못 박으므로 **다른 명령으로 우회 금지**
+   (예: `git push origin HEAD:refs/heads/main`, `gh` CLI, ssh 직접 등 — 모두 시도하지 말 것)
+2. **커밋까지는 정상 수행** — 로컬 커밋 생성은 게이트 대상이 아님. 작업은 여기서 끝내지 않는다
+3. 리포트와 실행 로그에 **명확히 기재**: 어느 커밋이 미push 상태인지, 사용자가 실행할 정확한 명령
+4. 게이트는 **feature 브랜치 push는 허용**하므로, 필요하면 임시 브랜치 push 후 사람이 머지하는
+   우회 경로가 존재 — 다만 이것도 "다른 경로 재시도" 금지 지침과 충돌하므로 **사용자에게만 제안**하고
+   cron이 스스로 실행하지 말 것
+
+**★ 미push 커밋이 다음 실행의 입력이 된다 (2026-12-10 실증):**
+- P19 판별 3단계에서 `git show origin/main:index.md`가 **오래된 상태**를 보여준다 → 게이트 차단이
+  계속되면 "origin/main이 깨끗하다"는 사실이 오래된 스냅샷에 기반한 거짓 안정 상태가 된다
+- 게이트 차단이 N일 지속되면 미push 커밋이 N개 누적된다 (12-10 기준 parent ahead 5 / logs ahead 5)
+- Neo4j 인덱서는 서브모듈 **클론**만 스캔하므로 미push 커밋은 색인에 반영되지 않는다
+  → `infra/neo4j-local.md`의 "로컬 워킹카피의 미push 커밋은 인덱서에 반영되지 않는다" 절 참조
+- **매 실행에서 `git status -sb`의 ahead/behind 숫자를 반드시 리포트에 포함**하고, push 실패 시
+  누적 커밋 수를 함께 적어 사용자가 얼마나 밀렸는지 알 수 있게 할 것
+
+**2026-12-10 사례:** P19 재감염 0건 / audit 7종 통과 / P36 23차 백필(원본 CJK 12자 제거) / 위키 본문
+변경은 LOG.md 1건. 커밋은 정상 생성됨(logs `b4a1cc1`+`1c3bcb7`, parent `8319334`+`9ee3e80`)이나
+**push 2건 모두 게이트에 차단** → 사용자 수동 push 대기. 12-09 auto-refresh부터 push 누락이
+누적된 것으로 보이며 (Hermes v1.0.0 업데이트 이후 게이트 활성화 추정), `approvals.cron_mode: approve`
+설정 또는 수동 push가 필요.
 
 ### P31. No-op 실행 — 무의미한 커밋을 만들지 말 것 (2026-11-03 추가)
 

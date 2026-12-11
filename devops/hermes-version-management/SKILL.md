@@ -429,6 +429,32 @@ WARNING hermes_cli.config: providers.minimax: unknown config keys ignored: avail
 doctor는 이걸 잡지 못하고, `errors.log`에만 남아 조용하다.
 → provider 전환(`model-switcher`) 시 불필요해진 키를 같이 정리한다. Harmless하지만 누적되면 무시하기 쉬워 오판 위험.
 
+## 🚨 cron이 `hermes update` 를 실행하면 자기 자신을 죽인다 (2026-12-11 실측, 재발 패턴)
+
+**skill 본문의 "cron은 탐지+보고만" 규칙을 어길 때 실제로 일어나는 일.**
+
+실측 (2026-12-11 09:00 run):
+1. 09:00 cron이 `hermes update` 실행 → git checkout `v1.0.0 → v1.0.1` 성공 (reflog 09:01:13 확인)
+2. 업데이트가 게이트웨이를 SIGTERM → **cron 워커가 자기 자신에게서 SIGTERM을 받음**
+3. gateway.log: `Shutdown context: signal=SIGTERM` (09:19:03) → `Cron b05629511dd9 paused with unverified admission` (09:19:05)
+4. cron run이 `interrupted`로 종료 → **delivery 출력이 빈 파일** (`cron/output/b05629511dd9/2026-12-11_09-27-45.md` = 0 bytes)
+   → 사용자는 **버전 업데이트 사실을 전혀 못 받음**
+5. `hermes cron list`에 `error: interrupted (2 failures in a row)` 누적
+
+**핵심**: 업데이트는 *성공했는데* 보고가 *유실*된다. 게다가 다음 run이 "paused" 상태로 남으면
+하루를 통째로 건너뛴다 (2026-11-11 실측 사례와 동일 증상).
+
+**HARD RULE — 버전 체크 cron에서 `hermes update` 를 직접 실행하지 말 것.**
+- 업데이트가 필요하면 **보고만** 한다: "v1.0.0 → v1.0.1 업데이트 필요, 단독 세션에서 실행 요망"
+- 게이트웨이 SIGTERM을 감수할 수 있는 단독 세션에서 사람이 실행
+- cron 안에서 업데이트가 꼭 필요하면 (예: 긴급 CVE 패치):
+  1. `hermes update --yes --no-gateway-restart` (게이트웨이 재시작 금지)
+  2. systemd timer로 지연 재시작 예약 (아래 섹션)
+  3. **재시작 전에 최종 리포트를 출력** (SIGTERM 전에 delivery 확보)
+
+**진단**: `interrupted` 실패가 연속되면 versionsystems가 아니라 **업데이트가 게이트웨이를 죽인 것**을 먼저 의심.
+`git reflog`로 checkout 시각과 gateway.log의 SIGTERM 시각을 대조하면 즉시 확인된다.
+
 ## 🚨 cron에서 게이트웨이 재시작 — systemd timer 경로 (2026-11-25 실측)
 
 cron run은 **게이트웨이 프로세스의 자식**이다(`cron.scheduler`의 PPID = gateway MainPID).
