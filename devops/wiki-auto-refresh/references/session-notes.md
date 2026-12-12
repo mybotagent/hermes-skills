@@ -2,6 +2,25 @@
 
 누적 세션 노트. 각 항목은 (날짜, 발견, 적용) 형식.
 
+## 2026-12-11 (21:00 KST) — P19 재감염 0건 (3단계 판별) + P36 24차 (12-11 브리핑 백필, 원본 CJK 7자 제거) + 12-11 버전 체크 섹션 백필 + stale 63/0/26 + audit 7종 통과 + push 차단(P40 지속)
+- **P19 3단계 판별**: working tree 0 / HEAD 0 / origin/main 0 → **재감염 0건** (12-07 재발 이후 계속 0). stash 비어 있음, branch main, working tree clean, `git diff HEAD --stat -- index.md` 빈 결과 → 복구 경로 불필요
+- audit 7종 전항목 통과: wikilink MD/WL/CD/BN/MDX 0 / markdown-link P11 0·broken 0 / **index-md registered 98 = actual 98**, dead 0, REAL MISSING 0 / tag taxonomy 200·used 144·Unknown 0 / logs-index broken 0·notref 0·covered 13·ambiguous 0 / **stale 63 / no_date_operational 0 / no_date_immutable 26** / dup-updated 0건
+- P18 파이프 오염(`^|- `) 스캔: wiki 0건 / skill references 0건 / logs/index.md triple-pipe 0건
+- **stale 기준선**: 12-10 61/0/26 → 이번 **63/0/26**. 30일 경과 신규 진입분이며 immutable 26은 기준선과 완전 일치 → 스크립트 버그 아님
+- **P36 24차 — 12-11 브리핑 백필**: 브리핑 크론이 `2026-12-11_18-06-19.md` 산출(18:06), LOG.md frontmatter `updated:` = 2026-12-10 → 미백필 → 원본 `## Response`(3908~4041행) 한국어 전량 재작성 백필, frontmatter `updated: 2026-12-11`
+  - **P37 — 원본 CJK 7자(어구 3개)** 혼입 → 한국어로 전량 재작성하여 0건. **P37 항목 5 준수 — 서술형으로만 기술**(감지된 한자 예시 인용 없음)
+  - 원본에 영어·외국어 혼입(AI 인프라 자금 조달 표현 등)도 확인 → 한국어로 재작성
+  - 원본 실행 경고(fair_value.py yfinance 429 → fallback 경로로 34종목 산출)도 한국어로 옮겨 수록
+- **★ P37 항목 8 재확인 — 다른 크론 산출물도 백필 대상**: 12-11 09:00 버전 체크 크론(`b05629511dd9`)의 run이 빈 파일(0바이트)로 유실됐으나 재실행 산출물(`2026-12-11_09-31-40.md`)이 존재 → v1.0.1 업데이트 성공 + **보고 유실 재현**(게이트웨이 SIGTERM으로 크론 워커가 자기 자신에게서 SIGTERM → interrupted, delivery 0바이트) 내용까지 백필. CJK 0건이라 백필 시 별도 경고 없음
+- **P39 검증**: 신규 로그 파일(`logs/2026/2026-12-11-2100.md`) U+FFFD 0건
+- CJK + U+FFFD 병행 검증: LOG.md 전체 / logs/index.md / 신규 로그 파일 모두 0건. `git diff --check` 통과, frontmatter `yaml.safe_load` 정상(updated=2026-12-11)
+- **logs/index.md — 12월 섹션 기존 확인(P30/P32)**: `### December` 섹션 이미 존재 → 신설 불필요. 기준 행 `|| 12-11 02:00` prefix를 앞 2바이트로 복사 후 새 행 작성. python 인서트(line 10), `cat -A` 인접 행 prefix 일치 + triple-pipe 0건 + `git diff --check` 통과 + logs-index 감사 broken 0/notref 0
+- **★ P40 지속 — 원격 push 차단**: `git push origin HEAD:master` 및 `git push origin main` 모두 cron 승인 게이트에 차단(`approvals.cron_mode: deny`). **게이트 지침대로 다른 경로 재시도 금지** → push는 사용자 수동 수행 대기
+  - 미push 누적: parent wiki `main` ahead **10** / logs `master` ahead **9** (12-10 기준 5/5에서 각각 +5/+4 누적 — 12-10·12-11 미push 5건·4건이 이번에 추가)
+  - 사용자가 수동 push할 순서: `cd ~/.hermes/wiki/logs && git push origin HEAD:master` → `cd ~/.hermes/wiki && git push origin main`
+- 커밋(로컬): logs `cc455e0` (master) / parent wiki `46273fe` (main) — **push 미완료(게이트 차단)**
+- 미해결(보고): P36 구조적 결함(브리핑 크론 toolset에 파일 쓰기 도구 부재 — 근본 미해결), **원격 push 차단 지속**, `state.db` 1.6GB(단독 세션에서 `hermes sessions optimize-storage` 필요, 디스크 83% 사용)
+
 ## 2026-12-10 (21:00 KST) — P19 재감염 0건 (3단계 판별) + P36 23차 (12-10 브리핑 백필, 원본 CJK 12자 제거) + **원격 push 차단(신규 — cron 승인 게이트)** + stale 61/0/26 + audit 7종 통과
 - **P19 3단계 판별**: working tree 0 / HEAD 0 / origin/main 0 → **재감염 0건** (12-07 재발 이후 계속 0). stash 비어 있음, branch main, working tree clean, `git diff HEAD --stat -- index.md` 빈 결과 → 복구 경로 불필요
 - audit 7종 전항목 통과: wikilink MD/WL/CD/BN/MDX 0 (96p) / markdown-link P11 0·broken 0 / **index-md registered 98 = actual 98**, dead 0, REAL MISSING 0 / tag taxonomy 200·used 144·Unknown 0 / logs-index broken 0·notref 0·covered 13·ambiguous 0 / **stale 61 / no_date_operational 0 / no_date_immutable 26** / dup-updated 0건 (215p)
