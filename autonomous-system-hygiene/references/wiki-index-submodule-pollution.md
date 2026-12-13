@@ -104,6 +104,52 @@ cd ~/.hermes/scripts && grep -ln "index.md" *.py *.sh
 > P19 과거 로그가 "working-tree 전용"이라 한 것은 dawn sync가 그걸 커밋하지 않은 시점의 사실일 뿐 —
 > 어느 시점에 push될지는 보장되지 않는다. **원인 수정이 최우선.**
 
+## P19 #2 — footer 아래 rogue 항목 (2026-12-13 발견·수정)
+
+> 1차 fix(서브모듈 descend)만으로는 **append 위치 문제**가 남아 있었음.
+
+### 증상
+
+`index.md` footer(`*Managed by Hermes Agent.*`) **아래**에 1줄씩 쌓임:
+
+```markdown
+*Managed by Hermes Agent. See [AGENTS.md](AGENTS.md) for schema rules.*
+
+- [2026 W50 Weekly Recap Draft](raw/2026-W50-weekly-recap-draft.md) — 자동 추가 (2026-12-12)
+```
+
+### 근본 원인
+
+`self_hermes.py::_execute_update_wiki_index()`의
+
+```python
+index_content += line          # ← 파일 끝(footer 뒤)에 append
+```
+
+`rglob` 서브모듈 제외만 해결하고, **append 위치**는 손대지 않았음 → raw/ 등 매주 신규 파일이 footer 뒤에 rogue로 쌓임.
+`raw/2026-W50` 케이스: 정상 위치는 `## raw/` 섹션인데 footer 아래에만 존재 → index 중복 + 오염.
+
+### fix (2026-12-13 적용)
+
+**section-aware 삽입**으로 재작성:
+
+1. heading 스택 파싱 → 각 `## / ###` 의 key path(`research/entities` 등) + 블록 끝 위치 계산
+2. 누락 페이지를 **최장 prefix 매칭**으로 가장 구체적인 섹션에 버킷팅
+3. 섹션 매칭 실패 → `## 기타` 섹션, 없으면 footer 바로 앞 (footer 아래 append 금지)
+4. **삽입은 뒤에서부터** — 앞에서 삽입하면 뒤쪽 heading 인덱스가 무효화돼 offset이 깨짐
+
+### Pitfall
+
+- 루프 안에서 `index_content`를 매번 재계산하면 오프셋이 깨진다 → **한 번 파싱**하고 뒤에서부터 삽입.
+- 블록 끝 계산은 `min(다음 heading 위치, footer 위치)` — 마지막 섹션은 footer가 경계.
+- 검증: 임시 wiki fixture(raw/ infra/ research/entities/ root 4개 신규) 삽입 테스트 후 **기존 항목 삭제 0건 + footer 마지막** 확인.
+
+### 재발 확인 (필수 — 주간 cleanup에서 매번 실행)
+
+```bash
+grep -n "자동 추가" ~/.hermes/wiki/index.md   # 0건이어야 정상
+```
+
 ## 참고: P19 로그가 남아 있던 파일
 
 - `logs/2026/2026-10-21-2100.md` ~ `logs/2026/2026-10-30-2100.md` (33회 연속 기록)
