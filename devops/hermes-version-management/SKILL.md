@@ -429,6 +429,47 @@ WARNING hermes_cli.config: providers.minimax: unknown config keys ignored: avail
 doctor는 이걸 잡지 못하고, `errors.log`에만 남아 조용하다.
 → provider 전환(`model-switcher`) 시 불필요해진 키를 같이 정리한다. Harmless하지만 누적되면 무시하기 쉬워 오판 위험.
 
+## 🚨 업데이트는 foreground 540s 안에 끝나지 않는다 — 반드시 background=true (2026-12-14 실측)
+
+`hermes update` 전체 소요: deps 설치 + TUI 빌드 + web UI 빌드 + 플러그인/스킬 동기화 ≈ **8~12분**.
+foreground `terminal(command=..., timeout=540)` 로 돌리면 **SIGTERM으로 중간에 잘려 업데이트가 불완전 상태로 남는다.**
+
+**증상 (실측 2026-12-14)**:
+```
+exit_code: -15  (Command terminated by signal 15: SIGTERM)
+```
+→ git은 이미 v1.0.3으로 checkout됐지만 web UI 빌드 단계에서 죽음 → `hermes_cli/.web_dist-build-XXXX/` 잔여물,
+다음 실행 시 `hermes: a source update is unfinished; run 'hermes update' from a shell to finish it` 경고.
+
+**정상 경로**:
+```python
+terminal(command="cd ~/.hermes/hermes-agent && hermes update --yes --no-gateway-restart",
+         background=True)   # 결과는 process_manage(action='wait') 로 회수 (wait는 180s로 클램프됨 → 반복 폴링)
+```
+- foreground는 600s 상한이 있어 여전히 부족 → **background 필수**.
+- `process_manage wait`는 180s로 클램프되므로 **2~3회 반복 폴링**해야 한다.
+
+**불완전 업데이트 복구 (checkout은 성공, 빌드만 실패한 경우)**:
+```bash
+rm -rf ~/.hermes/hermes-agent/hermes_cli/.web_dist-build-*/
+hermes update --yes --no-gateway-restart   # "completes the work it still owed" 자동 복구
+```
+2회차 실행이 deps/stage만 재수행하고 정상 종료하면 복구 완료.
+
+## 🔌 `hermes plugins update` 는 hooks 추가로 cron에서 자동 적용 불가 (2026-12-14 실측)
+
+v1.0.3 업데이트가 3개 플러그인 갱신을 안내한다. `hermes plugins update --yes` 를 실행하면:
+
+- `google` → ✅ 자동 적용됨 (hooks 없음)
+- `hermes-mobile-app-connector` → ✗ `adds hooks: on_tool_start` → **fail closed** (확인 필요)
+- `hermes-session-reset-policy` → ✗ `adds hooks: pre_llm_call` → **fail closed**
+
+```
+Non-interactive session: update NOT applied (fail closed).
+```
+→ hooks를 추가하는 플러그인은 **사람이 터미널에서 확인해야만** 적용된다. cron은 `google`만 자동 적용된 상태로 두고,
+나머지 2개는 보고서에 "단독 세션에서 확인 필요"로 남긴다. 억지로 `--yes`를 반복해도 fail closed를 못 깬다.
+
 ## 🚨 cron이 `hermes update` 를 실행하면 자기 자신을 죽인다 (2026-12-11 실측, 재발 패턴)
 
 **skill 본문의 "cron은 탐지+보고만" 규칙을 어길 때 실제로 일어나는 일.**
