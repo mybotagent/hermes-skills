@@ -1,8 +1,9 @@
 ---
 name: wiki-auto-refresh
 description: "매일 21:00 KST SOP Wiki 자동 갱신 — kanban 태스크 생성 → 위키 헬스 체크 → auto-fix → git push → 완료 보고"
-version: "1.55.0"
+version: "1.56.0"
 changelog:
+  - "2026-12-14: **P19 재감염 0건 + P36 25차 + logs/index.md NOTREF 2건 등록 + P40 게이트 재차단(단, 누적 ahead는 0으로 해소)**. 3단계 판별 working tree / HEAD / origin/main 모두 0 (12-07 재발 이후 계속 0). audit 7종 전항목 통과(index-md registered 99 = actual 99 — 12-13 주간 cleanup이 `raw/2026-W50` PAT B 재등록, tag taxonomy 200·Unknown 0, logs-index broken 0/notref 0/covered 13, stale 63/0/27, dup-updated 0/221p). P36 25차 — 브리핑 크론 `2916cc9c2ceb`이 `2026-12-14_18-06-20.md` 산출(18:06)했으나 LOG.md frontmatter `updated:` = 2026-12-11 → 미백필 → 원본 `## Response`(3908~4014행) 한국어 재작성 백필 + frontmatter updated → 2026-12-14. **P37 — 원본 CJK 4자 + 외국어 여러 어구** → 한국어 재작성 후 0건(서술형 기술). **P37 항목 4 재발 실증 — 재작성 중 한국어 표현에 한자 1자가 섞여 재발** → 즉시 교체 후 재검증. 12-14 09:00 버전 체크 크론(`b05629511dd9`) 산출물도 백필(v1.0.1 → v1.0.3, 전경 540초 제한 SIGTERM 종단 후 백그라운드 자동 복구). **★ logs/index.md NOTREF 2건 발견·등록** — 12-13 주간 cleanup과 Neo4j 인덱서 로그가 index 미등록 상태였음 → **주간 cleanup이 만드는 로그 파일은 index 행 추가까지 함께 확인**. P39 신규 로그 파일 U+FFFD 0건. logs/index.md December 섹션 기존 확인 → 기준 행 `|| 12-11 21:00` prefix 복사 후 python 인서트(line 10) 3행 추가, `cat -A` prefix 일치 + triple-pipe 0건 + `git diff --check` 통과. Neo4j 인덱서 실행(323 Page). 커밋 logs `b5a9279` / parent `28a397b` — **push 게이트 차단 재발**(ahead 각 1건)."
   - "2026-12-10: **P40 신규 — cron 승인 게이트가 기본 브랜치 push를 차단**. P19 재감염 0건 (working tree / HEAD / origin/main 모두 0). audit 7종 전항목 통과(index-md registered 98 = actual 98, tag taxonomy 200·Unknown 0, logs-index broken 0/notref 0/covered 13, stale 61/0/26, dup-updated 0/215p). P36 23차 — 브리핑 크론 `2916cc9c2ceb`이 `2026-12-10_18-06-11.md` 산출(18:06)했으나 LOG.md frontmatter `updated:` = 2026-12-09 → 미백필 → 원본 `## Response`(3908~4010행) 한국어 재작성 백필 + frontmatter updated → 2026-12-10. **P37 — 원본 CJK 12자(어구 5개)** → 한국어 재작성 후 0건(감지된 한자 예시 인용 없이 서술형으로 기술). 12-10 09:00 버전 체크 크론 응답은 Silent 처리(버전 변경 없음) → 별도 백필 대상 아님. **★ P40 신규 — `git push origin main` / `git push origin HEAD:master`가 cron 승인 게이트에 차단됨**(Hermes `approvals.cron_mode: deny` + `approval/detection/remote_vcs.py`의 기본 브랜치 refspec 매칭). 게이트 메시지 지침대로 다른 경로 재시도 금지 — 커밋까지 정상 수행하고 push만 사용자 수동 수행 대기. 미push 누적 parent ahead 5 / logs ahead 5 (12-09부터 누락 누적, Hermes v1.0.0 업데이트 이후 게이트 활성화 추정). P39 — 신규 로그 파일 U+FFFD 0건. logs/index.md December 섹션 기존 확인 → 기준 행 `|| 12-10 02:00` prefix 복사 후 python 인서트(line 10), `cat -A` prefix 일치 + triple-pipe 0건 + `git diff --check` 통과. 커밋 logs `b4a1cc1`+`1c3bcb7` / parent `8319334`+`9ee3e80` — **push 미완료(게이트 차단)**. references/session-notes.md 12-10 섹션 추가."
   - "2026-12-08: **P36 21차 + P37 21차 — 원본 CJK 140자 + ★ P37 항목 8 신규(LOG.md에 쓰는 크론은 브리핑뿐이 아니다)**. P19 재감염 0건 (12-07 재발 이후, working tree / HEAD / origin/main 모두 0). audit 7종 전항목 통과(index-md registered 98 = actual 98, tag taxonomy 200·Unknown 0, logs-index broken 0/notref 0/covered 13, stale 62/0/26, dup-updated 0/212p). P36 21차 — 브리핑 크론 `2916cc9c2ceb`이 `2026-12-08_18-10-08.md` 산출(18:10)했으나 LOG.md frontmatter `updated:` = 2026-12-07 → 미백필 → 원본 `## Response`(3908~4013행) 한국어 재작성 백필 + frontmatter updated → 2026-12-08. **P37 항목 5 준수 — 감지된 한자를 예시 인용하지 않고 서술형으로만 기술**. **★ P37 항목 8 신규 — LOG.md에 쓰는 크론은 브리핑 크론뿐이 아니다**: 12-08 09:00 버전 체크 크론(`b05629511dd9`)이 만든 섹션의 doctor 이슈 항목에 한자 1자가 잔존해 있었음 → **CJK 검증은 LOG.md 전체 파일 대상으로만 의미가 있으며, 어느 크론이 만든 섹션인지와 무관하게 스캔해야 함**. **P37 항목 5 재발 실증 — 신규 로그 파일 작성 중에도 감지된 한자를 예시 인용** → 서술형으로 재작성 후 0건. P39 — 신규 로그 파일 U+FFFD 0건 확인. stale 62/0/26 = 12-07(58/0/26) 대비 신규 30일 경과 4건(2026-11-08 기준 페이지 4개가 오늘 경과 진입 — 정상 변화, 스크립트 버그 아님), immutable 26 완전 일치. logs/index.md December 섹션 기존 확인 → 기준 행 `|| 12-07 21:00` prefix 복사 후 python 인서트(line 10), `cat -A` prefix 일치 + triple-pipe 0건 + `git diff --check` 통과. 커밋 logs `f2665eb` / parent `ec85c69`. references/session-notes.md 12-08 섹션 추가."
   - "2026-12-02: **P36 17차 + P37 17차 — 원본 CJK 7자(어구 3개)**. P19 재감염 0건 (working tree / HEAD / origin/main 모두 0). audit 7종 전항목 통과(index-md registered 97 = actual 97, tag taxonomy 200·Unknown 0, logs-index broken 0/notref 0, stale 57/0/25 = 12-01 기준선 완전 일치, dup-updated 0/206p). P36 17차 — 브리핑 크론 `2916cc9c2ceb`이 `2026-12-02_18-28-09.md` 산출(18:28)했으나 LOG.md frontmatter `updated:` = 2026-12-01 → 12-02 브리핑 미백필 → 원본 `## Response`(3908~4015행) 한국어 재작성 백필. **P37 항목 5 준수 — 감지된 한자를 예시 인용하지 않고 서술형으로만 기술**. P39 — 신규 로그 파일 U+FFFD 0건 확인. logs/index.md December 섹션 기존 확인 → 기준 행 `|| 12-01 21:00` prefix 복사 후 python 인서트(line 10), `cat -A` prefix 일치 + triple-pipe 0건 + `git diff --check` 통과. 커밋 logs `9dc943e` / parent `274c0bc`. references/session-notes.md 12-02 섹션 추가."
@@ -1401,6 +1402,29 @@ Hermes 승인 게이트(`hermes-agent/approval/detection/remote_vcs.py`)가 `git
 **push 2건 모두 게이트에 차단** → 사용자 수동 push 대기. 12-09 auto-refresh부터 push 누락이
 누적된 것으로 보이며 (Hermes v1.0.0 업데이트 이후 게이트 활성화 추정), `approvals.cron_mode: approve`
 설정 또는 수동 push가 필요.
+
+### P41. 주간 cleanup이 만든 로그 파일이 logs/index.md 미등록 상태로 남음 (2026-12-14 추가)
+
+**증상:**
+`logs-index-link-audit.py`가 NOTREF 2건을 보고 —
+`2026/2026-12-13-0200.md`(Neo4j 증분 인덱서)와 `2026/2026-12-13-0700-weekly-memory-wiki-cleanup.md`(주간 메모리/위키 정리).
+
+**원인:**
+logs/index.md 행 추가는 **wiki-auto-refresh 실행 시에만** 수행되고,
+다른 크론(weekly cleanup, Neo4j 인덱서 등)이 만드는 로그 파일은 index 행 추가 없이 커밋만 된다.
+→ 주간 cleanup이 파일을 만들면 index 행이 비어 있는 창(window)이 생김.
+
+**조치:**
+```bash
+cd ~/.hermes/wiki/logs
+python3 ~/.hermes/skills/devops/wiki-auto-refresh/scripts/logs-index-link-audit.py
+# NOTREF N건 → 각 파일의 존재/내용 확인 후 해당 월 섹션에 행 추가
+```
+
+**핵심 교훈:**
+- **NOTREF는 "이번 실행이 만든 파일"만의 문제가 아니다** — 이전 크론 실행분(다른 크론이 만든 파일)이 미등록으로 남아 있을 수 있다.
+- 주간 cleanup이 만드는 로그 파일은 index 행 추가까지 함께 확인해야 한다.
+- 등록 시 P30/P32 절차 준수(월 섹션 존재 확인 → 기준 행 prefix 복사 → python 인서트 → `cat -A` prefix 일치 → triple-pipe 0건 → `git diff --check`).
 
 ### P31. No-op 실행 — 무의미한 커밋을 만들지 말 것 (2026-11-03 추가)
 
