@@ -2,6 +2,21 @@
 
 누적 세션 노트. 각 항목은 (날짜, 발견, 적용) 형식.
 
+## 2026-12-15 (21:00 KST) — P19 재감염 0건 (3단계 판별) + P36 26차 (12-15 브리핑 백필, 원본 CJK 5자 제거) + 12-15 버전 체크 섹션 백필 + P41 NOTREF 1건 등록 + stale 63/0/27 + audit 7종 통과 + **push 게이트 재차단(P40 재발)**
+- **P19 3단계 판별**: working tree 0 / HEAD 0 / origin/main 0 → **재감염 0건** (12-07 재발 이후 계속 0). stash 비어 있음, branch main, `git diff HEAD --stat -- index.md` 빈 결과 → 복구 경로 불필요
+- audit 7종 전항목 통과: wikilink MD/WL/CD/BN/MDX 0 (97p) / markdown-link P11 0·broken 0 / **index-md registered 99 = actual 99**, dead 0, REAL MISSING 0 / tag taxonomy 200·used 144·Unknown 0 / logs-index broken 0·covered 13·ambiguous 0 / **stale 63 / no_date_operational 0 / no_date_immutable 27** / dup-updated 0건 (223p)
+  - index-md registered 99 = 12-14와 동일 (신규 등록 없음), stale 63/0/27 = 12-14 기준선과 완전 일치 → 스크립트 로직 정상
+- **P36 26차 — 12-15 브리핑 백필**: 브리핑 크론이 `2026-12-15_18-06-36.md` 산출(18:06), LOG.md frontmatter `updated:` = 2026-12-14 → 미백필 → 원본 `## Response`(3908~3971행) 한국어 전량 재작성 백필, frontmatter `updated: 2026-12-15`
+  - **P37 — 원본 CJK 5자(어구 1개) 혼입** → 한국어로 전량 재작성하여 0건. **P37 항목 5 준수 — 서술형으로만 기술**(감지된 한자 예시 인용 없음)
+  - **P37 8항 — 다른 크론 산출물도 백필**: 12-15 09:00 버전 체크 크론(`b05629511dd9`) 산출물(`2026-12-15_09-02-52.md`)도 백필 → **v1.0.4 릴리스 존재 확인, 업데이트는 cron 컨텍스트 자기 SIGTERM 위험으로 의도적 미실행**(원본 CJK 0건)
+- **P41 — logs/index.md NOTREF 1건 등록**: `2026/2026-12-15-0200.md`(Neo4j 증분 인덱서)가 미등록 → December 섹션에 등록. 12-14와 같은 유형(다른 크론이 만든 파일이 index 행 누락 상태로 남음) → **주간/야간 크론이 만드는 로그 파일은 index 행 추가까지 함께 확인**
+- **logs/index.md — 12월 섹션 기존 확인(P30/P32)**: `### December` 섹션 이미 존재 → 신설 불필요. 기준 행 `|| 12-14 21:00` prefix 앞 2바이트 복사 후 새 행 2건(12-15 21:00 / 12-15 02:00) python 인서트(line 10), `cat -A` 인접 행 prefix 일치 + triple-pipe 0건 + `git diff --check` 통과 + logs-index 감사 broken 0/notref 0
+- **P39 검증**: 신규 로그 파일(`logs/2026/2026-12-15-2100.md`) U+FFFD 0건
+- CJK + U+FFFD 병행 검증: LOG.md 전체 / logs/index.md / 신규 로그 파일 모두 0건. `git diff --check` 통과
+- 커밋(로컬): logs `0e5c29d` (master) / parent wiki `5a8c526` (main) — **push 게이트 차단(재발)**, parent ahead 1 / logs ahead 3
+  - 사용자 수동 push 순서: `cd ~/.hermes/wiki/logs && git push origin HEAD:master` → `cd ~/.hermes/wiki && git push origin main`
+- 미해결(보고): P36 구조적 결함(브리핑 크론 toolset에 파일 쓰기 도구 부재 — 근본 미해결), 원격 push 게이트 차단 재발, `state.db` 1.6GB(단독 세션 처리 필요, 디스크 86% 사용), Hermes v1.0.4 릴리스 미적용
+
 ## 2026-12-14 (21:00 KST) — P19 재감염 0건 (3단계 판별) + P36 25차 (12-14 브리핑 백필, 원본 CJK 4자 제거) + 12-14 버전 체크 섹션 백필 + logs/index.md 미등록 2건 등록 + stale 63/0/27 + audit 7종 통과 + **push 게이트 재차단(P40 재발)**
 - **P19 3단계 판별**: working tree 0 / HEAD 0 / origin/main 0 → **재감염 0건** (12-07 재발 이후 계속 0). stash 비어 있음, branch main, working tree clean, `git diff HEAD --stat -- index.md` 빈 결과 → 복구 경로 불필요
 - **★ P40 상태 변화 — 게이트 차단 재발**: 12-11 시점 기준 미push 누적(parent ahead 10 / logs ahead 9) 이었으나 **이번 실행 시작 시점에는 양쪽 모두 ahead 0** → 사용자가 12-11~12-13 사이 수동 push를 완료한 것으로 확인. 게이트는 여전히 활성(`approvals.cron_mode: deny`) → 이번 실행 커밋(push 대상) push 시 게이트 차단 재발. 게이트 지침대로 다른 경로 재시도 금지
