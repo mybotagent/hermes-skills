@@ -2,6 +2,17 @@
 
 누적 세션 노트. 각 항목은 (날짜, 발견, 적용) 형식.
 
+## 2026-12-16 (21:00 KST) — P19 재감염 0건 (3단계 판별) + P36 27차 (12-16 브리핑 + 버전 체크 백필, 원본 CJK 0건) + stale 63/0/27 + audit 7종 통과 + **push 게이트 재차단(P40 재발)**
+- **P19 3단계 판별**: working tree 0 / HEAD 0 / origin/main 0 → **재감염 0건**. stash 비어 있음, branch main, `git diff HEAD --stat -- index.md` 빈 결과 → 복구 경로 불필요
+- **audit 7종 전항목 통과**: wikilink 0(CD/BN/MDX 0) / markdown-link P11 0 / index-md registered 99 = actual 99(dead 0, REAL MISSING 0) / tag taxonomy 200·Unknown 0 / logs-index broken 0·notref 0·covered 13 / stale 63·0·27 / dup-updated 0(224p)
+- **P36 27차 백필**: 12-16 18:00 브리핑(`2916cc9c2ceb` → `2026-12-16_18-15-29.md`) + 12-16 09:00 버전 체크(`b05629511dd9` → `2026-12-16_09-19-17.md`) → LOG.md 한국어 재작성 백필, frontmatter `updated:` 2026-12-15 → 2026-12-16
+- **P37 — 원본 CJK 0건** (두 원본 모두 `## Response` 섹션에 한자 혼입 0). 백필 후 LOG.md 전체 + logs/index.md + 신규 로그 파일 3종 재검증 CJK 0건 / U+FFFD 0건
+- **P31 — 위키 본문 변경 있음** (LOG.md +41/-1) → wiki repo 커밋 수행(420b630), logs 커밋(ea241e7). submodule pointer bump 포함
+- **P40 push 게이트 재차단**: `git push origin main` 및 logs `git push origin HEAD:master` 모두 차단. parent ahead 1. 사용자 수동 push 대기
+- **Neo4j 인덱서 실행**: 325 Page / 377 Links / 399 Refs
+- **참고 — 12-16 버전 체크는 12-15와 달리 실제 업데이트 실행됨** (v1.0.3 → v1.0.4, 게이트웨이 재시작 `hermes-gw-reload-1216.timer` 09:33:33 예약)
+- **P41 — NOTREF 0건** (직전 실행이 12-15 02:00 로그를 등록해 신규 미등록 없음)
+
 ## 2026-12-15 (21:00 KST) — P19 재감염 0건 (3단계 판별) + P36 26차 (12-15 브리핑 백필, 원본 CJK 5자 제거) + 12-15 버전 체크 섹션 백필 + P41 NOTREF 1건 등록 + stale 63/0/27 + audit 7종 통과 + **push 게이트 재차단(P40 재발)**
 - **P19 3단계 판별**: working tree 0 / HEAD 0 / origin/main 0 → **재감염 0건** (12-07 재발 이후 계속 0). stash 비어 있음, branch main, `git diff HEAD --stat -- index.md` 빈 결과 → 복구 경로 불필요
 - audit 7종 전항목 통과: wikilink MD/WL/CD/BN/MDX 0 (97p) / markdown-link P11 0·broken 0 / **index-md registered 99 = actual 99**, dead 0, REAL MISSING 0 / tag taxonomy 200·used 144·Unknown 0 / logs-index broken 0·covered 13·ambiguous 0 / **stale 63 / no_date_operational 0 / no_date_immutable 27** / dup-updated 0건 (223p)
