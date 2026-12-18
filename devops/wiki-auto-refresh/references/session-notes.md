@@ -2,6 +2,19 @@
 
 누적 세션 노트. 각 항목은 (날짜, 발견, 적용) 형식.
 
+## 2026-12-17 (21:00 KST) — P19 재감염 0건 (3단계 판별) + P36 28차 (12-17 브리핑 + 버전 체크 백필, 원본 CJK 6어구 제거) + stale 63/0/27 + audit 7종 통과 + **push 게이트 재차단(P40 재발)**
+- **P19 3단계 판별**: working tree 0 / HEAD 0 / origin/main 0 → **재감염 0건**. stash 비어 있음, branch main, `git diff HEAD --stat -- index.md` 빈 결과 → 복구 경로 불필요
+- **audit 7종 전항목 통과**: wikilink 0(CD/BN/MDX 0) / markdown-link P11 0 / index-md registered 99 = actual 99(dead 0, REAL MISSING 0) / tag taxonomy 200·Unknown 0 / logs-index broken 0·notref 0·covered 13 / stale 63·0·27 / dup-updated 0(225p)
+- **P36 28차 백필**: 12-17 18:00 브리핑(`2916cc9c2ceb` → `2026-12-17_18-14-14.md`) + 12-17 09:00 버전 체크(`b05629511dd9` → `2026-12-17_09-14-34.md`) → LOG.md 한국어 재작성 백필, frontmatter `updated:` 2026-12-16 → 2026-12-17
+- **P37 — 원본 CJK 6어구 혼입** → 한국어 전량 재작성하여 0건. **P37 항목 5 준수 — 서술형으로만 기술**(감지된 한자 예시 인용 없음)
+  - **P37 재발 실증(자기 유입)**: 재작성 과정에서 원본의 후방 시장 지수·물가 전망 표현을 옮기며 한자가 2어구 다시 유입 → 즉시 한국어로 교체 후 LOG.md 전체 재검증 0건. **재작성 후 반드시 LOG.md 전체 대상으로 스캔**
+- **P31 — 위키 본문 변경 있음** (LOG.md +38/-1) → wiki repo 커밋 수행(404e54d), logs 커밋(4d6d93c). submodule pointer bump 포함
+- **logs/index.md — 12월 섹션 기존 확인(P30/P32)**: `### December` 섹션 이미 존재 → 신설 불필요. 기준 행 `|| 12-16 21:00` prefix 복사 후 새 행 python 인서트(line 10), `cat -A` 인접 행 prefix 일치 + triple-pipe 0건 + `git diff --check` 통과 + logs-index 감사 broken 0/notref 0
+- **P39 검증**: 신규 로그 파일(`logs/2026/2026-12-17-2100.md`) U+FFFD 0건 / CJK 0건
+- **P40 push 게이트 재차단**: `git push origin main` 및 logs `git push origin HEAD:master` 모두 차단. **parent ahead 1 / logs ahead 5** (누적 미push). 사용자 수동 push 대기
+- **Neo4j 인덱서 실행**: 325 Page / 377 Links / 399 Refs
+- **참고 — 12-17 버전 체크는 실제 업데이트 실행됨** (v1.0.4 → v1.0.6, 격차 1,776 커밋, doctor 이슈 4건→2건)
+
 ## 2026-12-16 (21:00 KST) — P19 재감염 0건 (3단계 판별) + P36 27차 (12-16 브리핑 + 버전 체크 백필, 원본 CJK 0건) + stale 63/0/27 + audit 7종 통과 + **push 게이트 재차단(P40 재발)**
 - **P19 3단계 판별**: working tree 0 / HEAD 0 / origin/main 0 → **재감염 0건**. stash 비어 있음, branch main, `git diff HEAD --stat -- index.md` 빈 결과 → 복구 경로 불필요
 - **audit 7종 전항목 통과**: wikilink 0(CD/BN/MDX 0) / markdown-link P11 0 / index-md registered 99 = actual 99(dead 0, REAL MISSING 0) / tag taxonomy 200·Unknown 0 / logs-index broken 0·notref 0·covered 13 / stale 63·0·27 / dup-updated 0(224p)
