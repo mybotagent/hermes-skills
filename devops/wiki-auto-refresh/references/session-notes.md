@@ -2,6 +2,20 @@
 
 누적 세션 노트. 각 항목은 (날짜, 발견, 적용) 형식.
 
+## 2026-12-18 (21:00 KST) — P19 재감염 0건 (3단계 판별) + P36 29차 (12-18 브리핑 + 버전 체크 백필, 원본 CJK 143자 제거) + stale 63/0/27 + audit 7종 통과 + **push 게이트 재차단(P40 재발)**
+- **P19 3단계 판별**: working tree 0 / HEAD 0 / origin/main 0 → **재감염 0건**. stash 비어 있음, branch main, `git diff HEAD --stat -- index.md` 빈 결과 → 복구 경로 불필요
+- **audit 7종 전항목 통과**: wikilink 0(CD/BN/MDX 0, 97p) / markdown-link P11 0·broken 0 / index-md registered 99 = actual 99(dead 0, REAL MISSING 0) / tag taxonomy 200·used 144·Unknown 0 / logs-index broken 0·notref 0·covered 13·ambiguous 0 / stale 63·0·27 / dup-updated 0(226p)
+- **P36 29차 백필**: 12-18 18:00 브리핑(`2916cc9c2ceb` → `2026-12-18_18-17-11.md`) + 12-18 09:00 버전 체크(`b05629511dd9` → `2026-12-18_09-02-54.md`) → LOG.md 한국어 재작성 백필, frontmatter `updated:` 2026-12-17 → 2026-12-18
+- **P37 — 원본 CJK 143자 혼입**(12-18 브리핑 원본 기준, 어제보다 급증) → 한국어 전량 재작성하여 0건. **P37 항목 5 준수 — 서술형으로만 기술**(감지된 한자 예시 인용 없음)
+  - **P37 재발 실증(자기 유입)**: 재작성 중 외부 통화 기관명 한자 표기가 그대로 유입 → 한국어 표기로 교체 후 재검증 0건. **재작성 후 반드시 LOG.md 전체 대상으로 스캔**
+  - **patch 앵커 주의 (P18/P20 계열)**: LOG.md는 최신순이 아니라 **오래순(append형)** 구조 — 12-17 섹션 끝 앵커로 12-18 섹션을 삽입하는 과정에서 12-17의 마지막 줄("언어 규칙 준수...")이 뒤로 밀려 12-18 섹션 뒤에 남음. 2회 patch로 원위치 복구 + 중복 1행 제거 후 `grep -n '언어 규칙 준수'`로 9개 행 순서 검증
+- **P31 — 위키 본문 변경 있음** (LOG.md +34/-1) → wiki repo 커밋 수행(91861da), logs 커밋(3eca4fa). submodule pointer bump 포함
+- **logs/index.md — 12월 섹션 기존 확인(P30/P32)**: `### December` 섹션 이미 존재 → 신설 불필요. 기준 행 `|| 12-17 21:00` prefix 복사 후 새 행 python 인서트(line 10), `cat -A` 인접 행 prefix 일치 + triple-pipe 0건 + `git diff --check` 통과 + logs-index 감사 broken 0/notref 0
+- **P39 검증**: 신규 로그 파일(`logs/2026/2026-12-18-2100.md`) U+FFFD 0건 / CJK 0건
+- **P40 push 게이트 재차단**: `git push origin main` 및 logs `git push origin HEAD:master` 모두 차단. **parent ahead 2 / logs ahead 6** (누적 미push). 사용자 수동 push 대기
+- **Neo4j 인덱서 실행**: 325 Page / 377 Links / 399 Refs
+- **참고 — 12-18 버전 체크는 업데이트 불필요**(v1.0.6 유지, upstream 대비 behind 394는 미출시 개발 커밋) + 대시보드 전 코드 잔존 자가 복구 1건(재기동 후 curl 200)
+
 ## 2026-12-17 (21:00 KST) — P19 재감염 0건 (3단계 판별) + P36 28차 (12-17 브리핑 + 버전 체크 백필, 원본 CJK 6어구 제거) + stale 63/0/27 + audit 7종 통과 + **push 게이트 재차단(P40 재발)**
 - **P19 3단계 판별**: working tree 0 / HEAD 0 / origin/main 0 → **재감염 0건**. stash 비어 있음, branch main, `git diff HEAD --stat -- index.md` 빈 결과 → 복구 경로 불필요
 - **audit 7종 전항목 통과**: wikilink 0(CD/BN/MDX 0) / markdown-link P11 0 / index-md registered 99 = actual 99(dead 0, REAL MISSING 0) / tag taxonomy 200·Unknown 0 / logs-index broken 0·notref 0·covered 13 / stale 63·0·27 / dup-updated 0(225p)
