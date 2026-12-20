@@ -283,7 +283,8 @@ python3 -c "import os;print(len(open(os.path.expanduser('~/.hermes/memories/MEMO
 
 **정리 순서 (정보 유실 방지)**: wiki로 이동할 정보를 **먼저** wiki 페이지에 기록 → 그 다음 memory 파일에서 제거 (grep으로 wiki 커버리지 확인 후).
 
-**가장 빠른 사용률 측정 (proven 2026-08-09)**: `python3 ~/.hermes/scripts/memory_query.py --stats`가 MEMORY.md 크기/퍼센트 + key 등록 수 + wiki 도달 가능 수(21/21)를 한 번에 출력. `--list`로 key별 wiki 페이지 ✓/✗ 확인도 가능.
+**가장 빠른 사용률 측정 (proven 2026-08-09)**: `python3 ~/.hermes/scripts/memory_query.py --stats`가 MEMORY.md + USER.md 크기/퍼센트 + 엔트리 수 + wiki 도달률을 한 번에 출력 (2026-12-20부터 USER.md도 함께 보고 — 두 cap이 비대칭 2,200 vs 1,375). `--list`로 key별 wiki 페이지 ✓/✗ 확인도 가능.
+**⚠️ 단 `--stats`의 "keys registered"는 `KEY_MAP` 크기일 뿐 실제 메모리 커버리지가 아님** (2026-12-20 확인). `--list`의 ✓ 개수와 MEMORY.md 엔트리 수를 직접 대조할 것.
 
 ### 🆕 USER.md 정리 recipe (2026-08-09 proven — USER.md가 임계 초과한 첫 사례)
 
@@ -482,6 +483,24 @@ USER.md에 `"Language: English only in all responses. Korean language is no long
 (2) 삽입만 할 거면 header line + 바로 아래 고유 라인을 함께 old_string으로 잡아 삽입 지점을 고정.
 (3) patch 직후 `grep`으로 **기존 항목이 삭제되지 않았는지** 검증. (4) tool iteration이 끝나기 전에
 편집 후 diff를 반드시 육안 확인 — 삽입 편집에서 기존 행 삭제는 사용자가 즉시 알아챈다.
+
+**memory_query.py KEY_MAP은 실제 엔트리의 1:1 미러여야 한다 (2026-12-20 발견)**.
+`--list`가 "21/21 도달"을 보고해도 실제 `MEMORY.md`(8) / `USER.md`(5) 엔트리와 대응하지 않을 수 있다.
+**판정**: `python3 ~/.hermes/scripts/memory_query.py --list`의 key 개수와
+`python3 -c "print(len(open(os.path.expanduser('~/.hermes/memories/MEMORY.md')).read().split(chr(10)+'§'+chr(10))))"` 결과의 엔트리 수를 대조.
+불일치하면 KEY_MAP이 **허수 지표**를 보고하는 것 — 재작성 대상.
+구형 KEY_MAP에는 DeepSeek/M3 시절 키가 남아 있어 `infra/model-provider-policy.md`(MiniMax 단독)와 충돌하는 ctx를 돌려준다 — **ctx 내용도 현재 정책과 대조**할 것.
+
+**weekly cleanup에서 "임계치 미달"만 보고하고 끝내면 안 된다 (2026-12-20)**.
+사용률은 낮아도 ① 모순 엔트리 ② 끊어진 포인터 경로 ③ 도구의 stale 하드코딩 데이터가 남아 있을 수 있다.
+이번 회차에는 사용률 42.1%로 임계치 미달이었지만 `INDEX`→`index.md` 경로 오류와
+KEY_MAP 21-key drift를 찾아 실제로 고쳤다. **"사용률 낮음"을 "정리 불필요"로 단정하지 말 것.**
+
+**cron에서 `git push` to default branch는 차단됨 (2026-12-20 실측)**.
+`approvals.cron_mode` 기본값이 approve가 아니면 `git push origin master`가
+"BLOCKED: Command writes to a remote repository" 로 거부됨. 재시도·우회 금지.
+→ **로컬 commit까지만 수행**하고, push는 `hermes-config-sync` cron (22:30 KST, push-first rule)에 맡기고 보고서에 명시.
+parent wiki 커밋 시 submodule pointer 갱신(`git ls-tree HEAD logs`)은 정상 동작하므로 로컬 commit은 완성 가능.
 
 **Reference patterns**
 

@@ -55,18 +55,21 @@ quick_start:
 |------|------|
 | `python3 ~/.hermes/scripts/memory_query.py <key>` | 단일 fact 본문 |
 | `python3 ~/.hermes/scripts/memory_query.py <key> --ctx-only` | 위키 fetch 없이 1줄 ctx만 |
-| `python3 ~/.hermes/scripts/memory_query.py --list` | 21개 key 전체 목록 |
+| `python3 ~/.hermes/scripts/memory_query.py --list` | 14개 key 전체 목록 + wiki 도달률 |
 | `python3 ~/.hermes/scripts/memory_query.py --search <q>` | 검색 |
 | `python3 ~/.hermes/scripts/memory_query.py --stats` | 메모리 통계 |
 
-## 21 Keys
+## 14 Keys (2026-12-20 갱신)
 
 ```
-tz, api_deepseek, api_finnhub, macro_6stage, watchlist, deepseek_key,
-deepseek_gcal, dashboard, linear_api, linear_mirror, thread_routing,
-survey, bot_ids, multibot, verify_5stage, gateway_fix, speculation,
-discord_only, user_style, gh_pr_policy, ssot
+memory_rule, paper_tracker, vercel_mcp, model_policy, gateway_restart,
+linear_policy, lang_rule, dev_harness,
+user_identity, user_invest, user_workflow, user_dashboard, user_github, user_comm
 ```
+
+- `memory_rule`~`dev_harness` = MEMORY.md 8개 엔트리 대응
+- `user_*` = USER.md 5개 엔트리 대응
+- `--list` 출력의 ✓/✗ = wiki 페이지 실존 여부. 14/14 도달이 정상 상태.
 
 ## Pitfall
 
@@ -84,9 +87,9 @@ vercel_mcp: config.yaml mcp_servers.vercel + VERCEL_TOKEN (활성화에 gateway 
 
 - 구분자 = `ENTRY_DELIMITER = "\n§\n"` (양쪽 개행 포함). `§` 단독 줄.
 - 각 엔트리는 **자연어 한 줄 + `상세: <wiki경로>` 포인터**. KEY bracket 형식 아님.
-- `memory_query.py`의 `KEY_MAP`이 이 자연어 엔트리와 1:1로 매핑되는지는 별개 확인 필요 —
-  `KEY_MAP`이 남아 있어도 실제 파일 형식이 다르면 `--list`의 ✓/✗ 판정이 어긋난다.
-  **항상 `python3 -c "print(open(os.path.expanduser('~/.hermes/memories/MEMORY.md')).read())"`로 원문 직접 확인.**
+- `memory_query.py`의 `KEY_MAP`은 2026-12-20 주간 cleanup에서 **실제 MEMORY.md/USER.md 엔트리(8+5)에 맞춰 재작성**됨.
+  즉 현재 `--list`의 ✓/✗ 판정이 실제 파일과 1:1로 정합한다.
+  **그래도** 새 엔트리를 추가하면 두 곳(MEMORY.md 본문 + `KEY_MAP`)을 같이 갱신하고 `--list`로 ✓를 확인할 것.
 - 이 스킬은 "메모리 본문을 wiki에서 lazy fetch"라는 **아이디어의 출처**로만 참고하고,
   실제 엔트리 목록은 `~/.hermes/memories/MEMORY.md`를 직접 읽는 게 정확.
 
@@ -109,8 +112,8 @@ vercel_mcp: config.yaml mcp_servers.vercel + VERCEL_TOKEN (활성화에 gateway 
 - **목표**: ≤ 50% (1,100 chars)
 - **alert**: ≥ 90% (1,980 chars)
 - **max**: 2,200 chars (cap)
-- **현재**: 455 chars (20.7%, 2026-08-09 측정) — 여유 충분
-- ⚠️ **USER.md는 별도 cap 1,375자** (`config.yaml` `user_char_limit`; MEMORY.md 2,200과 다름). `--stats`는 MEMORY.md만 보고하므로 USER.md는 `python3 -c "print(len(open(…'USER.md').read()))"`로 측정해야 함. 주간 cleanup에서 "MEMORY.md 여유 = USER.md 여유"로 착각하지 말 것.
+- **현재**: 929 chars (42.2%, 2026-12-20 측정) — 여유 충분
+- ⚠️ **USER.md는 별도 cap 1,375자** (`config.yaml` `user_char_limit`; MEMORY.md 2,200과 다름). 2026-12-20부터 `--stats`가 **둘 다** 보고한다 (USER.md 503 chars / 36.6%). 이전 버전은 MEMORY.md만 보고해 "MEMORY.md 여유 = USER.md 여유" 착각을 유발했다.
 
 ### 5. KEY_MAP 동기화 시 wiki 페이지 존재 확인
 `KEY_MAP`에 key 추가 시 반드시 대응 wiki 페이지 존재 확인. `--list` 출력에서 ✓/✗로 표시.
