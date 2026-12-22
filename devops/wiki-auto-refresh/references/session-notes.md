@@ -2,6 +2,20 @@
 
 누적 세션 노트. 각 항목은 (날짜, 발견, 적용) 형식.
 
+## 2026-12-21 (21:00 KST) — **P19 재감염 1건(committed 변형, 11일 만의 재발)** + tag taxonomy 200→203 + P41 NOTREF 1건 등록 + P36 30차(12-21 브리핑+버전체크, 원본 CJK 0자) + stale 66/0/28 + audit 7종 통과 + **push 게이트 재차단(P40 재발, ahead 6)**
+- **P19 3단계 판별**: working tree **1** / HEAD **1** / origin/main 0 → **committed 변형**(12-11 이후 10일 연속 0건이던 국면 종료). stash 비어 있음, branch main
+- **도입 커밋**: `61e159e wiki: 2026-12-20 weekly cleanup — infra/memory-lazy-fetch-tool 신규 + index + W51 raw 등록`. 이 커밋이 `raw/2026-W51-weekly-recap-draft.md`를 index.md에 **PAT A + "자동 추가 (2026-12-19)"** 레이블로 삽입(weekly cleanup 크론이 외부 자동화의 index 자동등록을 수행)
+- **★ 복구 경로 선택 — parent 복원이 아니라 surgical 교정**: 같은 커밋에 `infra/memory-lazy-fetch-tool.md` 등록(infra/ 섹션 PAT A)이 **정식 수정분**으로 포함됨 → P19 mixed-state edge case → `git show <parent>:index.md > index.md`를 쓰면 정식 수정까지 롤백되므로 금지. python 인서트/치환으로 **rogue 1줄만** PAT B plain-text로 재등록(P38 절차). 원본 파일이 실존하므로 단순 삭제는 REAL MISSING 유발
+- **★ P19 재발 국면 종료 시점 주의**: 12-11~12-18 8일 연속 0건 → 12-19(토)~12-20(일) 주말 → 12-20(일) weekly cleanup이 rogue 삽입 → 12-21 committed로 확인. **"N일 연속 0건"은 재발 배제가 아니다**(P38 교훈 재확인)
+- **Tag taxonomy 확장**: 미등록 3건(`tooling`, `lazy-fetch`, `cleanup`) — `infra/memory-lazy-fetch-tool.md` 1건. infra/ 섹션 집중 → SCHEMA.md infra 행에 3개 추가(200→203), Unknown 0 확인, triple-pipe 0건
+- **P41 NOTREF 1건**: `2026/2026-12-20-0700-weekly-memory-wiki-cleanup.md`가 logs/index.md 미등록 → 12-20 07:00 행으로 등록. 신규 실행 로그(`2026-12-21-2100.md`)도 함께 등록
+- **logs/index.md 행 추가**: 기준 행 `|| 12-20 02:00` prefix 복사 → python 인서트(line 10, 2행) → `cat -A` prefix 일치 + triple-pipe 0건 + `git diff --check` 통과
+- **P36 30차**: `2916cc9c2ceb` 18:00 브리핑 + `b05629511dd9` 09:24 버전 체크 → 원본 **CJK 0자** 확인(재작성 불필요, 한국어 서술로 정리해 백필). LOG.md frontmatter updated 2026-12-18 → 2026-12-21. CJK 검증 범위 = LOG.md + index.md + SCHEMA.md 전체 (CJK 0 / FFFD 0)
+- **audit 7종 통과**: wikilink BROKEN 0 / markdown P11 0 · broken 0 / index-md registered 101 = actual 101, dead 0, REAL MISSING 0 / tag taxonomy 203 · Unknown 0 / logs-index broken 0 notref 0 covered 13 / dup-updated 0(232p) / stale 66/0/28
+- **stale 66**: 기준선(11-10) 59 → 66. 30일 경과로 넘어간 2026-11-21 갱신분 3건 포함. P16에 따라 **보고만**, 자동 갱신 안 함
+- **Neo4j 인덱서**: 실행 완료 — 330 Page / 377 LINKS / 407 Refs
+- **커밋**: logs `8266dbd` / parent `ac39158`. **push 게이트 차단 재발**(P40) → parent ahead 6 (누적), origin/main은 12-09 상태로 오래됨
+
 ## 2026-12-18 (21:00 KST) — P19 재감염 0건 (3단계 판별) + P36 29차 (12-18 브리핑 + 버전 체크 백필, 원본 CJK 143자 제거) + stale 63/0/27 + audit 7종 통과 + **push 게이트 재차단(P40 재발)**
 - **P19 3단계 판별**: working tree 0 / HEAD 0 / origin/main 0 → **재감염 0건**. stash 비어 있음, branch main, `git diff HEAD --stat -- index.md` 빈 결과 → 복구 경로 불필요
 - **audit 7종 전항목 통과**: wikilink 0(CD/BN/MDX 0, 97p) / markdown-link P11 0·broken 0 / index-md registered 99 = actual 99(dead 0, REAL MISSING 0) / tag taxonomy 200·used 144·Unknown 0 / logs-index broken 0·notref 0·covered 13·ambiguous 0 / stale 63·0·27 / dup-updated 0(226p)

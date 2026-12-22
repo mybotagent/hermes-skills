@@ -3,6 +3,7 @@ name: wiki-auto-refresh
 description: "매일 21:00 KST SOP Wiki 자동 갱신 — kanban 태스크 생성 → 위키 헬스 체크 → auto-fix → git push → 완료 보고"
 version: "1.57.0"
 changelog:
+  - "2026-12-21: **P19 재감염 1건(committed 변형 — 11일 만의 재발)** + tag taxonomy 200→203 + P41 NOTREF 1건 + P36 30차 백필. P19 판별 3단계: working 1 / HEAD 1 / origin 0 → committed 변형. 도입 커밋 `61e159e`(12-20 weekly cleanup)가 `raw/2026-W51-weekly-recap-draft.md`를 PAT A + '자동 추가' 레이블로 삽입. **★ mixed-state edge case 실전** — 같은 커밋에 `infra/memory-lazy-fetch-tool.md` 정식 등록(infra/ 섹션 PAT A)이 포함되어 있어 parent 복원 경로(`git show <parent>:index.md > index.md`)는 정식 수정까지 롤백 → **rogue 1줄만 surgical 교정**(python 치환, P38 절차). 원본 파일이 실존하므로 단순 삭제는 REAL MISSING 유발. **★ 'N일 연속 0건'은 재발 배제가 아님**(12-11~12-18 8일 연속 0건 → 12-20 주간 cleanup이 삽입 → 12-21 committed로 확인) — 3단계 판별은 매 실행 독립 수행. tag 미등록 3건(tooling·lazy-fetch·cleanup, infra/memory-lazy-fetch-tool.md 1건) → infra/ 섹션 집중이므로 SCHEMA taxonomy 확장(+3, 200→203, Unknown 0, triple-pipe 0). P41 NOTREF 1건(`2026/2026-12-20-0700-weekly-memory-wiki-cleanup.md`) → logs/index.md에 12-20 07:00 행 등록(python 인서트, 기준 행 `|| 12-20 02:00` prefix 복사 → cat -A prefix 일치 + triple-pipe 0건). P36 30차 — 12-21 브리핑 + 09:24 버전 체크 원본 CJK **0자** 확인(재작성 불필요), LOG.md frontmatter updated → 2026-12-21, CJK/FFFD 검증 범위 = LOG.md + index.md + SCHEMA.md 전체(0건). audit 7종 전항목 통과(index-md registered 101 = actual 101, tag taxonomy 203·Unknown 0, logs-index broken 0/notref 0, stale 66/0/28, dup-updated 0/232p). Neo4j 인덱서 330 Page. 커밋 logs `8266dbd` / parent `ac39158` — **push 게이트 차단 재발**(P40, parent ahead 6 누적)."
   - "2026-12-15: **P36 26차 + P37 26차 + P41 1건 + push 게이트 재차단**. P19 재감염 0건 (working tree / HEAD / origin/main 모두 0). audit 7종 전항목 통과(index-md registered 99 = actual 99, tag taxonomy 200·Unknown 0, logs-index broken 0, stale 63/0/27, dup-updated 0/223p). P36 26차 — 브리핑 크론 `2916cc9c2ceb`이 `2026-12-15_18-06-36.md` 산출(18:06)했으나 LOG.md frontmatter `updated:` = 2026-12-14 → 미백필 → 원본 `## Response`(3908~3971행) 한국어 재작성 백필 + frontmatter updated → 2026-12-15. **P37 — 원본 CJK 5자(어구 1개)** → 한국어 재작성 후 0건(서술형 기술, 감지된 한자 예시 인용 없음). 12-15 09:00 버전 체크 크론(`b05629511dd9`) 산출물도 백필 — v1.0.4 릴리스 존재 확인, 업데이트는 cron 자기 SIGTERM 위험으로 의도적 미실행(원본 CJK 0건). **P41 — logs/index.md NOTREF 1건(`2026/2026-12-15-0200.md` Neo4j 인덱서 로그) 등록**. logs/index.md December 섹션 기존 확인 → 기준 행 `|| 12-14 21:00` prefix 복사 후 python 인서트(line 10) 2행 추가, `cat -A` prefix 일치 + triple-pipe 0건 + `git diff --check` 통과. P39 신규 로그 파일 U+FFFD 0건. Neo4j 인덱서 실행(325 Page). 커밋 logs `0e5c29d` / parent `5a8c526` — **push 게이트 차단 재발**(parent ahead 1 / logs ahead 3). **★ SKILL.md 크기 관리 — changelog가 100K 초과로 skill_manage patch가 전부 거부됨**(112K 도달) → 구버전 changelog 13건을 `references/changelog-archive.md`로 이동, SKILL.md 98K로 축소 후 patch 재개."
   - "2026-12-14: **P19 재감염 0건 + P36 25차 + logs/index.md NOTREF 2건 등록 + P40 게이트 재차단(단, 누적 ahead는 0으로 해소)**. 3단계 판별 working tree / HEAD / origin/main 모두 0 (12-07 재발 이후 계속 0). audit 7종 전항목 통과(index-md registered 99 = actual 99 — 12-13 주간 cleanup이 `raw/2026-W50` PAT B 재등록, tag taxonomy 200·Unknown 0, logs-index broken 0/notref 0/covered 13, stale 63/0/27, dup-updated 0/221p). P36 25차 — 브리핑 크론 `2916cc9c2ceb`이 `2026-12-14_18-06-20.md` 산출(18:06)했으나 LOG.md frontmatter `updated:` = 2026-12-11 → 미백필 → 원본 `## Response`(3908~4014행) 한국어 재작성 백필 + frontmatter updated → 2026-12-14. **P37 — 원본 CJK 4자 + 외국어 여러 어구** → 한국어 재작성 후 0건(서술형 기술). **P37 항목 4 재발 실증 — 재작성 중 한국어 표현에 한자 1자가 섞여 재발** → 즉시 교체 후 재검증. 12-14 09:00 버전 체크 크론(`b05629511dd9`) 산출물도 백필(v1.0.1 → v1.0.3, 전경 540초 제한 SIGTERM 종단 후 백그라운드 자동 복구). **★ logs/index.md NOTREF 2건 발견·등록** — 12-13 주간 cleanup과 Neo4j 인덱서 로그가 index 미등록 상태였음 → **주간 cleanup이 만드는 로그 파일은 index 행 추가까지 함께 확인**. P39 신규 로그 파일 U+FFFD 0건. logs/index.md December 섹션 기존 확인 → 기준 행 `|| 12-11 21:00` prefix 복사 후 python 인서트(line 10) 3행 추가, `cat -A` prefix 일치 + triple-pipe 0건 + `git diff --check` 통과. Neo4j 인덱서 실행(323 Page). 커밋 logs `b5a9279` / parent `28a397b` — **push 게이트 차단 재발**(ahead 각 1건)."
 
@@ -1246,10 +1247,11 @@ for k in set(list(cur)+list(orig)):
    print('CJK chars:', len(cj), set(cj))
    "
    ```
-4. **★ 재작성 문장 자체에서도 CJK가 새로 생길 수 있다 (2026-11-19 실전).** 원본을 고치면서 "상장 규모", "예상 개장가" 같은 한국어 표현을 쓰다가 `快报`/`开盘`를 스스로 만들어 넣는 일이 11-13, 11-18, 11-19에 **3회 연속** 발생했다.
+4. **★ 재작성 문장 자체에서도 CJK가 새로 생길 수 있다 (2026-11-19 실전).** 원본을 고치면서 "상장 규모", "예상 개장가" 같은 한국어 표현을 쓰다가 중국어 식 표현을 스스로 만들어 넣는 일이 11-13, 11-18, 11-19에 **3회 연속** 발생했다.
    → 원본 CJK만 검사하지 말고 **재작성 본문 전체(기존 섹션 포함)를 스캔**할 것. 검증은 반드시 LOG.md 전체 대상으로.
-5. **★ "언어 규칙" 메모 줄 자체가 CJK 재삽입의 주요 원인 (2026-11-20 실전).** "원본에 한자 N자(○의 汉字, △의 汉字)가 혼입되어 재작성함"처럼 **감지된 한자를 예시로 적는 문장**은 예시 부분이 그대로 CJK가 된다. 11-13/11-18/11-19에 이어 4회 연속 발생.
+5. **★ "언어 규칙" 메모 줄 자체가 CJK 재삽입의 주요 원인 (2026-11-20 실전).** "원본에 한자 N자(○○의 한자, △△의 한자)가 혼입되어 재작성함"처럼 **감지된 한자를 예시로 적는 문장**은 예시 부분이 그대로 CJK가 된다. 11-13/11-18/11-19에 이어 4회 연속 발생.
    → 언어 규칙 메모는 **서술형으로만** 쓴다 ("한자 3어구(○○/△△/□□) 혼입"). 원본 한자를 코드백틱으로 인용하지 말 것.
+   → **★ SKILL.md 본문 자체도 같은 규칙의 적용 대상 (2026-12-21 실전).** 위 항목 4·5의 예시 인용 때문에 SKILL.md에 중국어 9자가 잔존해 있었음 → 서술형으로 교체해 0건 확인. "예시 문장"을 쓴다는 이유로 원본 문자를 남겨두면 규칙이 자기 문서에서 위반된다.
 6. **★ 기존 섹션에 잔존한 CJK도 함께 잡아야 한다 (2026-11-20 신규 발견).** 백필 대상이 아닌 **과거 섹션**(예: 같은 날 다른 크론이 만든 09:24 버전체크 섹션)에 CJK 2자가 잔존해 있을 수 있다. 신규 백필분만 스캔하면 통과시켜버린다.
    → 백필 후 검증은 **LOG.md 전체 파일** 대상으로. 신규 작성분·기존 섹션·frontmatter 전부 포함.
 7. **★ CJK 검증 범위는 LOG.md뿐이 아니라 `logs/index.md`까지 확장할 것 (2026-11-25 신규 발견).** `logs/index.md`의 데이터 행은 런타임에 **감지된 한자를 예시 인용**한 문장을 담는 경우가 있다 (11-20 실행분 행이 2자 어구를 인용한 형태). LOG.md 스캔만 하면 이 잔존을 놓친다.
@@ -1313,7 +1315,32 @@ python3 "$SCRIPTS/index-md-audit.py"   # REAL MISSING 0 확인 (단순 삭제하
 - **★ rogue 항목을 단순 삭제하면 안 된다** — 파일이 실제로 존재하고 index에 등록돼야 audit이 통과한다. **해당 섹션의 정식 형식으로 재등록**할 것 (`raw/` = PAT B, `research/entities/` = PAT A).
 - **★ 외부 프로세스가 만든 index.md에는 끝 개행이 없을 수 있다** — 복구 시 `rstrip('\n')+'\n'`으로 정리 (다음 append가 같은 줄에 붙는 것을 방지).
 - **★ P19 "0건 N일 연속"은 재발 배제가 아니다** — 9일 연속 종료 국면 뒤에 committed+push 변형으로 재발했다. **3단계 판별(working tree / HEAD / origin/main)은 매 실행 독립 수행**할 것.
-- 새 파일 생성 크론 + index 자동등록 크론이 결합하면 P19(위치 오염) + PAT 형식 불일치가 동시에 발생한다.
+- **★ 새 파일 생성 크론 + index 자동등록 크론이 결합하면 P19(위치 오염) + PAT 형식 불일치가 동시에 발생한다.**
+
+**★ mixed-state surgical fix — rogue 1줄만 교정 (2026-12-21 실전):**
+P38의 P19 처리 절차는 "오염 커밋 diff가 rogue 추가분뿐"일 때 parent 복원(`git show <parent>:index.md > index.md`)을 제시한다.
+하지만 **오염 커밋에 정식 수정분이 함께 들어 있으면 parent 복원은 금지** — 정식 수정까지 롤백된다.
+
+- 실제 사례 (2026-12-21): weekly cleanup 커밋 `61e159e`가 index.md에 (a) rogue 1줄(`raw/2026-W51-weekly-recap-draft.md`를 PAT A + "자동 추가" 레이블로 삽입) + (b) **정식 수정**(`infra/memory-lazy-fetch-tool.md`를 infra/ 섹션 PAT A로 신규 등록)을 함께 포함.
+  - P19 판별 3단계: working 1 / HEAD 1 / origin 0 → **committed 변형**(12-11 이후 10일 연속 0건이던 국면 종료).
+- **surgical fix 절차** (parent 복원 대체):
+  ```bash
+  cd ~/.hermes/wiki
+  python3 - <<'PYEOF'
+  p='index.md'
+  lines=open(p,encoding='utf-8').read().split('\n')
+  rogue='- [2026 W51 Weekly Recap Draft](raw/2026-W51-weekly-recap-draft.md) — 자동 추가 (2026-12-19)'
+  new='- 2026-W51-weekly-recap-draft (raw/2026-W51-weekly-recap-draft.md) — 🆕 2026-W51 주간 회고 초안 (publish 전 사용자 확인 대기)'
+  idx=[i for i,l in enumerate(lines) if l==rogue]
+  assert len(idx)==1, idx          # 정확히 1건만 Match — assert로 다중 매치 차단
+  lines[idx[0]]=new
+  open(p,'w',encoding='utf-8').write('\n'.join(lines).rstrip('\n')+'\n')
+  PYEOF
+  grep -c '자동 추가' index.md   # → 0
+  python3 "$SCRIPTS/index-md-audit.py"   # REAL MISSING 0 확인
+  ```
+- **정확히 일치하는 문자열로 교체할 것** — 부분 일치로 `replace()`를 쓰면 다른 등록 항목까지 바뀐다. `assert len(idx)==1`로 1건 매치를 강제.
+- **★ "N일 연속 0건"은 재발 배제가 아니다 (2026-12-21 재확인)** — 12-11~12-18 8일 연속 0건 → 12-20(일) weekly cleanup이 rogue 삽입 → 12-21 committed 변형으로 확인. 주말·holiday에 weekly cleanup이 도는 날짜를 포함해 **3단계 판별을 매 실행 독립 수행**할 것.
 
 ### P39. `write_file`의 인코딩 손실 — U+FFFD replacement character (2026-11-26 추가)
 
@@ -1705,4 +1732,4 @@ git log --all --oneline --diff-filter=D -- '2026/<file>.md'
 - **2026-11-04 실행 기록**: `references/run-2026-11-04.md` — P19 재감염 0건 **3일 연속** + **stale-audit.py 기준선(11-03) 대비 완전 일치 확인으로 스크립트 로직 검증** + **P31 실전: parent 커밋은 submodule pointer bump만, `git add logs`만 스테이징**(무차별 `git add -A` 금지) + 커밋 메시지를 변경 내용으로 기술(`wiki: bump logs submodule (...)`) + logs/index.md python 인서트(기준 행 `|| 11-03 21:00`) + `cat -A`/`git diff --check` 검증
 - **2026-11-05 실행 기록**: `references/run-2026-11-05.md` — **P33 중복 `updated:` frontmatter 24개 페이지**(auto-fill-dates v1.15.0 잔재, YAML last-wins라 의미 보존적 제거 + `yaml.safe_load` 전수 비교 semantic diff 0건) + **scripts/dup-updated-audit.py 신규** + **P34 LOG.md 미등록**(18:00 브리핑 크론 산출물 — frontmatter 보강 + index 등록 + git add 3단계) + **stale 63→62 감소 원인 확인**(04:00 크론의 `infra/neo4j-local.md` 실제 갱신) + P19 재감염 0건 4일 연속
 - **2026-11-06 실행 기록**: `references/run-2026-11-06.md` — **P35 신규 — 브리핑 크론이 만든 페이지의 자동 갱신 부재**(`LOG.md`가 11-05 생성 후 mtime 고정 — 해당 크론 프롬프트에 기록 단계 없음. 등록 감사·stale 감사로는 안 잡히므로 cron 실행 기록과 페이지 mtime 교차 확인 필요) + P19 재감염 0건 5일 연속 + **audit 7종 전항목 통과** + **위키 본문 변경 0건 → P31 submodule pointer bump만 커밋** + stale 62 완전 일치
-- **2026-11-16 실행 기록**: `references/run-2026-11-16.md` — **P19 재발(11-02 이후 10일 만, committed+push 변형)** + **P38 신규(외부 프로세스 index.md 수정 시 끝 개행 누락 + PAT A rogue를 섹션 정식 형식(PAT B)으로 재등록 — 단순 삭제 시 REAL MISSING 유발)** + P36 5차 + P37 5차(CJK 2자) + P37 확장 실증(`logs/portfolio/2026-11-12.json`의 `化` 1자 잔존 → 파이프라인 LLM 출력 단계 CJK QA 필요)
+- **2026-11-16 실행 기록**: `references/run-2026-11-16.md` — **P19 재발(11-02 이후 10일 만, committed+push 변형)** + **P38 신규(외부 프로세스 index.md 수정 시 끝 개행 누락 + PAT A rogue를 섹션 정식 형식(PAT B)으로 재등록 — 단순 삭제 시 REAL MISSING 유발)** + P36 5차 + P37 5차(CJK 2자) + P37 확장 실증(`logs/portfolio/2026-11-12.json`에 중국어 1자 잔존 → 파이프라인 LLM 출력 단계 CJK QA 필요)
