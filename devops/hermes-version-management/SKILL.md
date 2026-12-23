@@ -566,6 +566,55 @@ hermes cron update b05629511dd9 --skills hermes-version-management
 로드하고 있다. 번들 skill에는 위 Pitfall들이 없으므로, 이 skill을 함께 로드하도록 등록해야
 "upstream remote 부재 → 잘못된 최신 판정" 문제가 재발하지 않는다.
 
+## 🩺 dashboard이 업데이트 전 코드로 남아있을 때 — `serve_restart_pending` 리마인더 (2026-12-23 실측)
+
+**증상**: `hermes update` 후에도 `hermes doctor` / `hermes dashboard --status` / `hermes gateway status` 가
+```
+⚠ dashboard [default] pid 3178019: manual restart still pending; this process may still serve pre-update code.
+```
+를 계속 출력. `hermes dashboard --stop` → 재기동으로 고쳐도 **다음 날 다시 같은 경고가 살아난다** 것처럼 보임.
+
+**근본 원인**: `hermes_cli/update_serve_obligations.py` 의 `defer_manual_serve()` —
+업데이트가 수동(manual-serve) 대시보드 프로세스를 **직접 재시작하지 않고** "재시작 obligation"으로 남긴다.
+耐久 리마인더는 `~/.hermes/serve_restart_pending/<pid>-<create_time_hex>.json` 에 파일 하나로 기록된다
+(`_write_reminder()`).
+
+```json
+{"kind": "dashboard", "profile": "default", "pid": 3178019, "create_time": 1797816643.66}
+```
+
+**핵심**: 이 파일은 **프로세스 원본이 죽을 때까지** 삭제되지 않는다.
+`warn_pending_manual_serves()` 가 매 CLI 호출마다 `serve_restart_pending/*.json` 을 훑어
+`_pid_alive_matches(pid, create_time)` 로 생존을 확인 → 살아 있으면 경고 출력, 죽었으면 `unlink`.
+→ **경고의 진짜 원인은 "업데이트가 재시작 안 했다"가 아니라 "이 pid 프로세스가 아직 살아있다"는 사실.**
+
+**정확한 진단 (pid 생존 확인)**:
+```bash
+ls -la ~/.hermes/serve_restart_pending/          # 남은 obligation 파일
+cat ~/.hermes/serve_restart_pending/*.json
+ps -o pid,lstart,etime -p <pid>                   # 프로세스가 언제 시작됐는지
+# 시작 시각이 마지막 업데이트 시각보다 이전이면 → 진짜 구버전 코드
+cd ~/.hermes/hermes-agent && git reflog --date=iso -3
+```
+- pid 시작시각 < 마지막 checkout 시각 → **진짜 pre-update 코드** → 재시작 필요
+- pid 시작시각 > 마지막 checkout 시각 → 업데이트 후 재기동됐는데 리마인더만 남은 것 → 재시작 불필요
+
+**cron에서 안전하게 조치 (게이트웨이와 무관)**:
+```bash
+hermes dashboard --stop                      # 구버전 pid 종료
+terminal(command="hermes dashboard --port 9199 --host 127.0.0.1 --skip-build --no-open", background=True)
+sleep 12; curl -s -o /dev/null -w "%{http_code}" http://127.0.0.1:9199/   # 200 확인
+```
+→ 기존 pid가 죽으면 리마인더 파일은 **다음 CLI 호출 시 자동으로 정리**된다(수동 삭제 불필요).
+실측: 재기동 후 `serve_restart_pending/` 디렉터리 빈 상태 + `hermes dashboard --status` 경고 소멸 확인.
+
+**주의**: 게이트웨이는 이 경고 대상이 아니지만 `hermes gateway status` 출력에 함께 붙는다 —
+게이트웨이 프로세스(3180289)는 systemd unit 소유라 별개 obligation이며, **cron에서 재시작 금지**.
+
+**판정**: dashboard 경고만으로는 "업데이트 실패"로 오판하지 말 것. `hermes update --check`가
+"Up to date with the latest release"를 말하면 업데이트는 정상 완료된 상태이고,
+남은 것은 **수동 대시보드 프로세스 재시작 obligation** 뿐이다.
+
 ## 📌 한 줄 요약
 
 > `hermes update --check`는 **upstream remote가 없으면 origin(포크)만 비교**한다.
