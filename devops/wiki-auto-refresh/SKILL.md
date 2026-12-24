@@ -1,9 +1,9 @@
 ---
 name: wiki-auto-refresh
 description: "매일 21:00 KST SOP Wiki 자동 갱신 — kanban 태스크 생성 → 위키 헬스 체크 → auto-fix → git push → 완료 보고"
-version: "1.58.0"
+version: "1.59.0"
 changelog:
-  - "2026-12-22: **P19 재감염 0건 + P36 31차 백필 + push 게이트 재차단**. 3단계 판별 working 0 / HEAD 0 / origin 0 → 12-21 committed 변형 이후 재발 없음(단, 'N일 연속 0건'은 배제 아님 — 판별은 매 실행 독립). P18 전역 스캔 0건, index.md 서브모듈 경로 링크 0건. audit 7종 전항목 통과(index-md registered 101 = actual 101, tag taxonomy 203·Unknown 0, logs-index broken 0/notref 0/covered 13/ambiguous 0, stale 66/0/28, dup-updated 0/232p). P36 31차 — 18:00 브리핑 크론 `2916cc9c2ceb` 산출물(`2026-12-22_18-05-14.md`)의 `## Response` 원본 **CJK 3자** 확인 → 한국어 재작성 백필 + frontmatter updated → 2026-12-22. **★ P37 항목 4 재발(self-inflicted)** — 재작성 제목에 CJK 2자 유입되어 즉시 서술형 교체 후 재검증(타이틀도 검증 대상). 09:00 버전 체크 크론은 `[SILENT]`(v1.0.8 유지, 변경 0) → LOG.md 섹션 미생성(P31 취지). CJK/FFFD 검증 범위 = LOG.md + logs/index.md 전체(0건). **★ SKILL.md 크기 관리 — 100K 초과로 patch 거부 → 12-14/12-15/12-21 changelog 3건을 references/changelog-archive.md로 이동 + archive 내 CJK 19자 서술형 교정(0건)**. Neo4j 인덱서 330 Page / 377 LINKS. 커밋 logs `ab57175` / parent `b67de0f` — **push 게이트 차단 재발**(P40, parent ahead 8 누적)."
+  - "2026-12-23: **P19 재감염 0건 + P36 32차 백필(버전체크+브리핑 2건) + push 게이트 재차단**. 3단계 판별 working 0 / HEAD 0 / origin 0 → 재감염 0건. P18 전역 스캔 0건(wiki + 스킬 references/), logs/index.md triple-pipe 0건. audit 7종 전항목 통과(index-md registered 101 = actual 101, tag taxonomy 203·Unknown 0, logs-index broken 0/notref 0/covered 13/ambiguous 0, stale 66/0/28, dup-updated 0/233p). P36 32차 — `b05629511dd9` 12-23 09:12 버전 체크(v1.0.8 유지 + 대시보드 재시작 대기 경고 자가 복구 1건: 리마인더 파일이 pid 생존에 묶여 매일 경고 재발) + `2916cc9c2ceb` 12-23 18:30 브리핑 원본 **CJK 9자** → 전부 한국어 재작성 백필 + frontmatter updated → 2026-12-23. CJK/FFFD 검증 범위 = LOG.md + logs/index.md + 신규 로그 파일 전체(0건). Neo4j 인덱서 330 Page / 377 LINKS / 407 Refs. 커밋 logs `7358381` / parent `aed750c` — **push 게이트 차단 재발**(P40, parent ahead 10 / logs ahead 14 누적). **★ P36 신규 교훈 — 09:00 버전 체크 크론이 [SILENT]이 아닐 수 있음**: 12-22는 [SILENT]이었으나 12-23은 자가 복구 1건이 있어 유효 출력이었음 → 직전 실행 결과만 보고 생략하지 말고 **매 실행 원본 출력을 직접 확인할 것**."
 
 author: aiprofit
 platforms: [linux]
@@ -1162,6 +1162,12 @@ for k in set(list(cur)+list(orig)):
 → **매일 반복되는 구조적 결함**이며, 근본 조치(브리핑 크론 toolset에 `file` 추가 + 프롬프트에 기록 단계)는
 wiki-auto-refresh 범위를 넘어서므로 **승인 없이 진행하지 말고 보고만** 한다.
 그 전까지는 wiki-auto-refresh가 **매일 수동 백필**로 대응한다. 미백필 시 `LOG.md`는 영구히 마지막 백필일에 멈춘다.
+
+**★ 09:00 버전 체크 크론의 [SILENT] 여부는 매 실행 원본으로 확인 (2026-12-23 실전):**
+`b05629511dd9`(09:00 버전 체크)는 **항상 [SILENT]인 것은 아니다.** 12-22 실행은 업데이트 변경이 없어 `[SILENT]`이었으나,
+12-23 실행은 대시보드 재시작 대기 경고 자가 복구 1건이 있어 유효 출력이 발생했다.
+→ 직전 실행 기록만 보고 "버전 체크는 [SILENT]"이라 가정해 생략하지 말 것. **매 실행마다 원본 cron output 파일을 직접 열어 확인**하고,
+유효 출력이면 P37 절차로 백필한다 (P31 취지 — 변경 0일 때만 섹션 미생성).
 
 **백필 절차 (확정):**
 1. `grep -n '^## Response'` 로 원본의 Response 섹션 시작 라인 확정

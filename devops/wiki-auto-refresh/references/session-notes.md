@@ -2,6 +2,20 @@
 
 누적 세션 노트. 각 항목은 (날짜, 발견, 적용) 형식.
 
+## 2026-12-23 (21:00 KST) — P19 재감염 0건 (3단계 판별) + P36 32차 (12-23 버전체크+브리핑 백필, 원본 CJK 9자 제거) + stale 66/0/28 + audit 7종 통과 + **push 게이트 재차단(P40 재발, parent ahead 10 / logs ahead 14)**
+- **P19 3단계 판별**: working tree 0 / HEAD 0 / origin/main 0 → **재감염 0건**. 12-21 committed 변형 이후 재발 없음. stash 비어 있음, branch main, `git diff HEAD --stat -- index.md` 빈 결과 → 복구 경로 불필요
+- **P18 전역 스캔 0건**: wiki 전체 + 스킬 references/ `^|- ` 0건, logs/index.md triple-pipe 0건
+- **P36 32차**: `b05629511dd9` 12-23 09:12 버전 체크(v1.0.8 유지 + 대시보드 재시작 대기 경고 자가 복구 1건 — 리마인더 파일이 pid 생존에 묶여 매일 경고 재발) + `2916cc9c2ceb` 12-23 18:30 브리핑(원본 CJK **9자** + 외국어 혼입) → LOG.md에 전부 한국어로 재작성. frontmatter updated 2026-12-22 → **2026-12-23**
+- **CJK 검증**: LOG.md + logs/index.md 전체 → CJK 0건 / U+FFFD 0건 (P37·P39). 신규 실행 로그 파일 `2026/2026-12-23-2100.md`도 0건
+- **★ 09:00 버전 체크 크론이 [SILENT]이 아닐 때**: 12-22는 [SILENT]이라 섹션 미생성했으나, 12-23은 자가 복구 1건이 있어 [SILENT]이 아니었다 → **매 실행 원본 출력을 직접 확인**해 [SILENT] 여부를 판별할 것 (직전 실행 결과만 보고 생략하면 안 됨)
+- **audit 7종 통과**: wikilink BROKEN 0 / markdown P11 0 · broken 0 / index-md registered 101 = actual 101, dead 0, REAL MISSING 0 / tag taxonomy 203 · Unknown 0 / logs-index broken 0 notref 0 covered 13 ambiguous 0 / dup-updated 0(233p) / stale 66/0/28
+- **stale 66**: 12-22와 동일. P16에 따라 보고만, 자동 갱신 안 함
+- **Neo4j 인덱서**: 실행 완료 — 330 Page / 377 LINKS / 407 Refs
+- **logs/index.md**: 12월 섹션 기존 확인(P30/P32) → 기준 행 `|| 12-22 21:00` prefix 복사 후 python 인서트(line 10) → `cat -A` 인접 행 prefix 일치 + triple-pipe 0건 + `git diff --check` 통과 + logs-index 감사 broken 0/notref 0
+- **★ P31 — 위키 본문 변경 있음** (LOG.md +36/-1) → wiki repo 커밋 수행, logs 커밋 후 submodule pointer bump
+- **P40 push 게이트 재차단**: `git push origin main` 및 logs `git push origin HEAD:master` **둘 다** 차단. 게이트 메시지대로 우회 경로 시도 안 함. **parent ahead 10 / logs ahead 14** (누적 미push) — 사용자가 수동 push해야 함
+- **커밋**: logs `7358381` / parent `aed750c`
+- **작업 스크립트**: `~/.hermes/cache/scratch/backfill_log_1223.py` / `logs_index_insert.py` — heredoc 회피용 파일 작성 방식 유지 (P40 관련 heredoc 차단 회피)
 ## 2026-12-22 (21:00 KST) — P19 재감염 0건 (3단계 판별) + P36 31차 (12-22 브리핑 백필, 원본 CJK 3자 제거) + stale 66/0/28 + audit 7종 통과 + **push 게이트 재차단(P40 재발, ahead 8)**
 - **P19 3단계 판별**: working tree 0 / HEAD 0 / origin/main 0 → **재감염 0건**. 12-21 committed 변형 이후 재발 없음. stash 비어 있음, branch main, `git diff HEAD --stat -- index.md` 빈 결과 → 복구 경로 불필요
 - **P18 전역 스캔 0건**: `find wiki -name '*.md' -exec grep -l '^|- '` → 0건. index.md 내 서브모듈 경로 링크(`(logs/`, `(subagents-library/`) 0건

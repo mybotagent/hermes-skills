@@ -534,6 +534,43 @@ systemctl --user daemon-reload && systemctl --user start hermes-gw-reload-<MMDD>
 - 재시작 후 cron이 "execution unverified"로 **자동 pause**될 수 있음 → 다음 run에서
   `hermes cron resume b05629511dd9` 확인/복구.
 
+## 💾 디스크 85% 초과 → health_check 크론 exit 1 (2026-12-24 실측·해결)
+
+`scripts/health_check.py`의 디스크 판정은 `used_pct < 70` PASS / `< 85` WARN / **그 이상 FAIL** 이고,
+FAIL이 하나라도 있으면 **exit 1** → `hermes cron` 이 스크립트 잡을 "실패"로 기록하며 **연속 실패 카운터가 쌓인다**
+(실측: 450회 연속).
+
+**cron이 안전하게 회수할 수 있는 것들** (Hermes 고유 파일 아님 — 부수적 효과만):
+
+```bash
+# ① npm 캐시 (이 환경에서 최대 절감원: _cacache 1.7GB + _npx 578MB)
+npm cache clean --force
+rm -rf ~/.npm/_npx
+
+# ② 무효화된 snap revision (sudo 필요, /snap이 11G 중 대부분)
+snap list --all | awk '$6=="disabled"{print $1, $3}'
+sudo snap remove <name> --revision=<rev>
+```
+→ 실측: `~/.npm` 2.3G → 1.4M, `/` 88% → 82%, `health_check.py` exit 1 → **0** 복귀.
+
+**cron에서 건드리면 안 되는 것**:
+- `state.db` (1.6GB) — `hermes sessions optimize-storage`는 **게이트웨이 정지 전용** → 단독 세션 처리
+- `~/.hermes/cache/pnpm/store` (668M) — web UI 빌드 캐시. 지우면 다음 `hermes update`이 재다운로드로 10분+ 소요
+- `~/.hermes/cache/uv/archive-v0` (607M) — **보조 모델 호출에 필요한 ruamel이 여기서 옴**. 삭제하면 aux 404/ImportError 재발
+
+## ⚠️ `delegation.api_mode` 빈 문자열 (2026-12-24 발견)
+
+`~/.hermes/config.yaml`의 `delegation:` 블록에 `api_mode: ''` 가 남아 있으면 delegation 경로가
+**provider 기본값으로 폴백**한다. `auxiliary.<task>.api_mode` 12개와는 별개 키다.
+현재 base_url이 `https://api.minimax.io/v1`이라 URL heuristic이 chat_completions를 골라 실 동작은 정상이나,
+provider 전환 시 명시적으로 `chat_completions`를 넣어야 한다.
+
+**확인 명령**:
+```bash
+grep -n "api_mode" ~/.hermes/config.yaml
+# delegation 블록의 api_mode가 '' 면 → hermes config set delegation.api_mode chat_completions
+```
+
 ## 📋 보고 규칙
 
 - **진짜 최신** (upstream 대비 0 behind, doctor 정상) → `[SILENT]`
