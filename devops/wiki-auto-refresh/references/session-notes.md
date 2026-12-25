@@ -2,6 +2,18 @@
 
 누적 세션 노트. 각 항목은 (날짜, 발견, 적용) 형식.
 
+## 2026-12-24 (21:00 KST) — P19 재감염 0건 (3단계 판별) + P36 33차 (12-24 브리핑 백필, 원본 CJK 9자 제거) + audit 7종 통과 + **push 게이트 재차단(P40 재발, parent ahead 2 / logs ahead 17)** + 페이퍼 트래커 NaN 파이프라인 결함 신규 발견
+- **P19 3단계 판별**: working tree 0 / HEAD 0 / origin/main 0 → **재감염 0건**. 12-21 committed 변형 이후 재발 없음. stash 비어 있음, branch main, `git diff HEAD --stat -- index.md` 빈 결과
+- **audit 7종 전항목 통과**: wikilink BROKEN 0 / CD 0 / BN 0 / MDX 0 (99p) · markdown P11 0 / broken 0 · index-md registered 101 = actual 101, REAL MISSING 0 · tag taxonomy 203 · used 147 · Unknown 0 · logs-index broken 0 / notref 0 / covered 13 / ambiguous 0 · dup-updated 0건 (235p) · stale 66 / NO DATE operational 0 / immutable 28 (12-23 기준선 66/0/28과 완전 일치 → 스크립트 로직 정상)
+- **P36 33차 백필**: `2916cc9c2ceb` 12-24 18:27 브리핑 → 원본 한자 9자 및 외국어 혼입 확인 → 전부 한국어로 재작성. 12-24 13:00 버전 체크와 18:30 매크로 전략 리포트는 이미 LOG.md에 존재 확인(18:30분은 미커밋 상태 → 본 커밋에 포함). frontmatter updated 2026-12-23 → 2026-12-24
+- **P18 전역 스캔**: wiki 전체 `^|- ` 0건, 스킬 references/ 0건, logs/index.md triple-pipe 0건 (`cat -A`로 12-24/12-23 행 `||` prefix 일치 확인)
+- **logs/index.md**: python 인서트(P18 회피), December 섹션 기존 확인 → 신설 불필요, anchor `|| 12-23 21:00` prefix 복사로 삽입(line 11). 인접 행 `||` 일치 + `grep -c '^|||'` = 0 + `git diff --check` 통과 + logs-index 재감사 broken 0/notref 0
+- **커밋**: logs `a8b97df` (신규 로그 파일 + index 행) / parent `08e0d12` (submodule bump) + `ab50f48` (LOG.md)
+- **P40 push 게이트 재차단**: `git push origin main` 및 logs `git push origin HEAD:master` 둘 다 "cron jobs run without a user present to approve it"로 BLOCKED → **사용자 수동 push 필요**. `git pull --rebase origin main`은 정상(현재 main up to date). parent ahead 2 / logs ahead 17
+- **신규 발견 (조치 필요)**: 페이퍼 트래커 파이프라인 결함 — `paper_price_cache.json` 전 종목에 `2026-12-22: NaN` 기록 + `paper_tracker_daily.csv`/`holdings.csv`/`market.csv`가 2026-12-21에서 멈춤. 원인: 가격 소스 스크립트의 나스닥 공개 API가 12/22~12/24 구간 타임아웃 → NaN 캐시 적재 → 트래커의 가격 유효성 검사가 NaN 걸러 3거래일치 통째 누락(조용한 손상). 재조회 3회 타임아웃으로 이번 실행 시점 복구 불가 → 나스닥 API 복구 후 트래커 재실행으로 소급 반영 예정. 원본 스냅샷 훼손 없음
+- **Neo4j 인덱서**: 336 Page / 377 LINKS / 415 Refs (변경 없음)
+- **언어 검증**: LOG.md CJK 0건 / FFFD 0건, logs/index.md CJK 0건 / FFFD 0건, 신규 로그 파일 CJK 0건 / FFFD 0건
+
 ## 2026-12-23 (21:00 KST) — P19 재감염 0건 (3단계 판별) + P36 32차 (12-23 버전체크+브리핑 백필, 원본 CJK 9자 제거) + stale 66/0/28 + audit 7종 통과 + **push 게이트 재차단(P40 재발, parent ahead 10 / logs ahead 14)**
 - **P19 3단계 판별**: working tree 0 / HEAD 0 / origin/main 0 → **재감염 0건**. 12-21 committed 변형 이후 재발 없음. stash 비어 있음, branch main, `git diff HEAD --stat -- index.md` 빈 결과 → 복구 경로 불필요
 - **P18 전역 스캔 0건**: wiki 전체 + 스킬 references/ `^|- ` 0건, logs/index.md triple-pipe 0건

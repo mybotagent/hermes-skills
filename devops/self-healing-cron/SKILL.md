@@ -307,6 +307,32 @@ rm ~/.hermes/cron/.tick.lock
    | **브렌트 유가** | **CNBC XML `@LCO.1` (2026-10-26 검증)** | `curl -sL --max-time 12 "https://quote.cnbc.com/quote-html-webservice/quote.htm?symbols=@LCO.1&requestMethod=itk" -H "User-Agent: $UA"` → ICE Brent Crude (Dec'26) 115.08. "CNBC는 Brent 미지원" 기록은 폐기 |
    | **BLS CPI period 키** | `'M09'` 형식 | 응답의 `period`는 `"M09"` (문자 M 접두). `"09"`로 인덱싱하면 KeyError → YoY 계산 조용히 실패 |
 
+   ### 🚨 CNBC 전_SYMBOL 차단 (Akamai Access Denied) — 2026-12-24 신규
+
+   **증상**: `quote.cnbc.com/quote-html-webservice/quote.htm?symbols=.SPX&requestMethod=itk`가 HTTP 420바이트짜리 HTML(`<TITLE>Access Denied</TITLE>` + `errors.edgesuite.net/...`) 반환. `www.cnbc.com/quotes/.SPX` HTML도 동일하게 빈 grep 결과. **XML/HTML 모두 죽음** — UA를 바꿔도 무효(문자열 치환이라 Akamai가 UA를 무시한 것이 아니라 엣지 룰이 IP/시그니처 기반 차단).
+
+   **판단**: 응답 크기가 수백 바이트이고 `<last>` 태그가 하나도 없으면 "심볼 오타"가 아니라 **차단**. `grep -oP '"last":"[0-9,.]+"'`가 아무것도 안 나오는 이유.
+
+   **대안 소스 (2026-12-24 실측)**:
+   | 데이터 | 대안 |
+   |:-----|:-----|
+   | 미국 지수/나스닥/다우 | `web_search` 스니펫 (AP·Reuters·Market Close 요약 3자 일치) — AP 하나만 믿지 말고 다수 매체 교차 |
+   | VIX / SOX | 동일 web_search 스니펫 |
+   | WTI/Brent | Reuters·Business Standard 스니펫 (결산가 + 당일 07:26 GMT 스냅샷 구분) |
+   | DXY / 10Y / 2Y / 30Y | web_search 스니펫 (eOption·Globicus·Ringside 등 전문 마감 리포트) |
+   | CPI | BLS API v2 직결 (이 경로는 정상) |
+   | 기준금리 | NY Fed API 직결 (정상) |
+   | 원/달러 | 서울외환시장 마감 기사 + er-api (er-api는 indicative) |
+   | 한국 개별주 | Naver siseJson(과거분) + **매체 마감 기사**(당일 정규장 확정) |
+
+   **stooq도 죽음**: `stooq.com/q/l/?s=cl.f&f=sd2t2ohlcv&h&e=csv`가 "The page you requested does not exist" HTML 반환. CSV API는 symbol 문법이 빡빡해서 `^spx`/`cl.f`/`10usy.b` 모두 404.
+
+   **HARD RULE — 차단 시 작전 전환**: 
+   1. 응답이 수백 바이트 HTML이면 차단으로 확정 → 같은 소스를 2회 이상 재시도 금지 (30초 낭비)
+   2. web_search 스니펫은 **수치도 함께** 반환한다 → 스니펫이 곧 데이터. 다만 단일 출처 금지, 매체 2~3개 교차검증 필수
+   3. FRED( fred.stlouisfed.org/graph/fredgraph.csv )도 이 환경에서 빈 응답 → BLS API 직접 호출
+   4. 한국 개별주는 siseJson 단독 금지(NXT 혼합), **매체 마감 기사 우선** — 스킬 "KRX 정규장 종가는 news/HTML 일별표가 1순위" 규칙 재확인
+
    ### 🚨 Yahoo Finance 완전 차단 — 2026-07-09 갱신 (이전 "심볼별 차등" 판정도 무효)
 
    **7/7 시점과 7/9 시점의 차이 (블랭킷 차단 격상)**:

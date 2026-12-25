@@ -409,6 +409,20 @@ high = `react-router` <8.5.1 / `ws` <8.23.0 / `tar` <8.0.0 / `dompurify` <3.5.0.
 **주의 — `npm audit`(npm CLI)는 lockfile 없으면 ENOLOCK로 실패한다.** Hermes 저장소는 pnpm 워크스페이스이므로
 `npm audit`가 아니라 **`pnpm audit`**를 써야 한다. npm으로 조회하면 "취약점 0건"으로 잘못 판정된다.
 
+### doctor의 "npm vulnerability 1건" 과 `pnpm audit`의 건수가 다른 이유 (2026-12-25 실측)
+
+doctor는 **워크스페이스(=tree) 단위로 1건**을 센다: "web workspace has 1 npm vulnerability",
+"ui-tui workspace has 1 npm vulnerability". 그러나 `pnpm audit --json` 의 advisory 수는 훨씬 많다
+(2026-12-25 실측: high 22 + moderate 3, critical 0 — high는 사실상 전부 `tar <8.0.0` 한 계열의 반복).
+
+→ **doctor 건수와 pnpm advisory 수는 같은 척도로 비교하면 안 된다.** doctor는 "tree에 취약 의존성이
+하나라도 있다"를 1건으로 압축해 보여준다. 실질 심각도는 `pnpm audit`의 severity별 집계로 판단할 것.
+
+**판정 기준 (2026-12-25 갱신)**:
+- `critical` 이 0이면 조치할 것 없다 (12-07의 `cross-spawn` critical은 upstream 반영으로 해소됨)
+- `high` 가 남아 있어도 대부분 `tar` 계열 → upstream lockfile bump 대기
+- 회귀 판정은 **severity 카운트의 방향**(critical 신규 발생 여부)을 보��, 총 건수 증감은 보지 말 것
+
 ## 🔎 upstream/main behind 카운트를 경보로 오해하지 말 것 (2026-11-24 실측)
 
 `git rev-list --count HEAD..refs/remotes/upstream/main` 은 **미출시 개발 커밋**을 센다.
