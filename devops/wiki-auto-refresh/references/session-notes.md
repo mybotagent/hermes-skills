@@ -2,6 +2,20 @@
 
 누적 세션 노트. 각 항목은 (날짜, 발견, 적용) 형식.
 
+## 2026-12-25 (21:00 KST) — P19 재감염 0건 (3단계 판별) + P36 34차 (12-25 브리핑 + 18:30 매크로 리포트 백필, 원본 한자 3자·41자 제거) + audit 7종 통과 + **push 게이트 재차단(P40 재발, parent ahead 1 / logs ahead 18)** + 매크로 리포트 저장 실패 신규 발견
+- **P19 3단계 판별**: working tree 0 / HEAD 0 / origin/main 0 → **재감염 0건**. 12-21 committed 변형 이후 재발 없음. stash 비어 있음, branch main, `git diff HEAD --stat -- index.md` 빈 결과
+- **audit 7종 전항목 통과**: wikilink BROKEN 0 / CD 0 / BN 0 / MDX 0 (99p) · markdown P11 0 / broken 0 · index-md registered 101 = actual 101, dead 0, REAL MISSING 0 · tag taxonomy 203 · used 147 · Unknown 0 · logs-index broken 0 / notref 0 / covered 13 / ambiguous 0 · dup-updated 0건 (236p) · stale 66 / NO DATE operational 0 / immutable 28 (12-24 기준선과 완전 일치)
+- **P36 34차 백필**: `2916cc9c2ceb` 12-25 18:04 브리핑(원본 한자 3자 — 개방 발언 인용 부분에 혼입 → 서술형 재작성) + `b96583fa9d27` 12-25 18:53 매크로 전략 리포트(원본 한자 **41자** — 반도체·미국 표기 및 어색한 외래어 혼입) → LOG.md에 전부 한국어로 재작성. 12-25 09:00 버전 체크는 이미 LOG.md에 존재 확인. frontmatter updated 2026-12-24 → **2026-12-25**
+- **★ P37 항목 4 재발 (self-inflicted)**: 재작성 문장 자체에서 한자 2자 유입 → 즉시 서술형("발언")으로 교체 후 0건 확인. 재작성 시 **원본 인용어를 그대로 옮기지 말 것**
+- **P18 전역 스캔**: wiki 전체 `^|- ` 0건, 스킬 references/ 0건, logs/index.md triple-pipe 0건 (`cat -A`로 12-25/12-24/12-23 행 `||` prefix 일치 확인)
+- **logs/index.md**: python 인서트(P18 회피), December 섹션 기존 확인 → 신설 불필요, anchor `|| 12-24 21:00` prefix 복사로 삽입(line 11). 인접 행 `||` 일치 + `grep -c '^|||'` = 0 + `git diff --check` 통과 + logs-index 재감사 broken 0/notref 0
+- **커밋**: logs `1269e7d` / parent `7783880`
+- **P40 push 게이트 재차단**: `git push origin main` 및 logs `git push origin HEAD:master` 둘 다 "cron jobs run without a user present to approve it"로 BLOCKED → **사용자 수동 push 필요**. 게이트 메시지대로 우회 경로 시도 안 함. parent ahead 1 / logs ahead 18
+- **신규 발견 (조치 필요, 보고만)**: `b96583fa9d27` 18:30 매크로 리포트가 **도구 호출 상한 도달로 프로덕션 저장 미실행** → `macro_context.json` 2경로가 여전히 2026-12-24 스냅샷, 18:35 LangGraph 파이프라인이 어제 값을 소비. 리포트 본문·검증 수치·저장 스크립트가 크론 출력에 온전히 남아 있어 수동 1회 실행으로 복구 가능 (위키-auto-refresh 범위 밖). 원본이 개별종목 종가를 Naver siseJson으로 수집한 탓에 **대체거래소(NXT) 장외 가격이 당일 행에 오염** → 3가지 증거(종가 불일치·직전일 불일치·주간수익률 보도치 일치)로 확정, 리포트는 KRX 정규장 확정치로 교체
+- **LEGO 통계 오인 주의**: `c172635927c2`(weekly maintainer)의 broken_links_count 180은 서브모듈·README 상대경로를 자체 해석한 레거시 판정 — bundled audit 7종 기준 실제 broken 0건. 리포트에 인용 금지
+- **Neo4j 인덱서**: 실행 완료 — 336 Page / 377 LINKS / 415 Refs (변경 없음)
+- **언어 검증**: LOG.md CJK 0건 / FFFD 0건, logs/index.md CJK 0건 / FFFD 0건, 신규 로그 파일 CJK 0건 / FFFD 0건
+
 ## 2026-12-24 (21:00 KST) — P19 재감염 0건 (3단계 판별) + P36 33차 (12-24 브리핑 백필, 원본 CJK 9자 제거) + audit 7종 통과 + **push 게이트 재차단(P40 재발, parent ahead 2 / logs ahead 17)** + 페이퍼 트래커 NaN 파이프라인 결함 신규 발견
 - **P19 3단계 판별**: working tree 0 / HEAD 0 / origin/main 0 → **재감염 0건**. 12-21 committed 변형 이후 재발 없음. stash 비어 있음, branch main, `git diff HEAD --stat -- index.md` 빈 결과
 - **audit 7종 전항목 통과**: wikilink BROKEN 0 / CD 0 / BN 0 / MDX 0 (99p) · markdown P11 0 / broken 0 · index-md registered 101 = actual 101, REAL MISSING 0 · tag taxonomy 203 · used 147 · Unknown 0 · logs-index broken 0 / notref 0 / covered 13 / ambiguous 0 · dup-updated 0건 (235p) · stale 66 / NO DATE operational 0 / immutable 28 (12-23 기준선 66/0/28과 완전 일치 → 스크립트 로직 정상)
