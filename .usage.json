@@ -454,13 +454,13 @@
     "created_by": null,
     "last_patched_at": "2026-11-21T02:16:17.188990+00:00",
     "last_reused_patch_generation": 20,
-    "last_used_at": "2026-12-25T10:30:33.698554+00:00",
+    "last_used_at": "2026-12-28T00:10:25.255919+00:00",
     "last_viewed_at": "2026-12-25T10:30:33.691897+00:00",
     "patch_count": 466,
     "patch_generation": 20,
     "pinned": false,
     "state": "active",
-    "use_count": 747,
+    "use_count": 748,
     "view_count": 398
   },
   "fork-pr-contribution": {
@@ -599,13 +599,13 @@
     "created_by": null,
     "last_patched_at": null,
     "last_reused_patch_generation": 0,
-    "last_used_at": "2026-12-21T00:30:07.975028+00:00",
+    "last_used_at": "2026-12-28T00:30:27.019623+00:00",
     "last_viewed_at": "2026-09-14T00:10:31.055097+00:00",
     "patch_count": 0,
     "patch_generation": 0,
     "pinned": false,
     "state": "active",
-    "use_count": 126,
+    "use_count": 127,
     "view_count": 6
   },
   "heartmula": {
@@ -627,13 +627,13 @@
     "created_by": null,
     "last_patched_at": null,
     "last_reused_patch_generation": 0,
-    "last_used_at": "2026-12-25T01:00:42.290721+00:00",
+    "last_used_at": "2026-12-28T01:00:27.081881+00:00",
     "last_viewed_at": "2026-11-17T01:28:21.195699+00:00",
     "patch_count": 0,
     "patch_generation": 0,
     "pinned": false,
     "state": "stale",
-    "use_count": 125,
+    "use_count": 126,
     "view_count": 5
   },
   "hermes-agent-skill-authoring": {
@@ -650,7 +650,7 @@
     "view_count": 0
   },
   "hermes-config-management": {
-    "archived_at": null,
+    "archived_at": "2026-12-27T12:38:28.584476+00:00",
     "created_at": "2026-07-10T17:09:22.559392+00:00",
     "created_by": "agent",
     "last_patched_at": "2026-11-20T22:44:14.213293+00:00",
@@ -660,7 +660,7 @@
     "patch_count": 10,
     "patch_generation": 2,
     "pinned": false,
-    "state": "stale",
+    "state": "archived",
     "use_count": 21,
     "view_count": 21
   },
@@ -695,14 +695,14 @@
     "created_at": "2026-11-05T01:24:06.909111+00:00",
     "created_by": "agent",
     "last_patched_at": "2026-12-25T01:20:43.780423+00:00",
-    "last_reused_patch_generation": 14,
-    "last_used_at": "2026-12-25T01:00:42.343622+00:00",
+    "last_reused_patch_generation": 15,
+    "last_used_at": "2026-12-28T01:00:27.103617+00:00",
     "last_viewed_at": "2026-12-04T01:05:38.882663+00:00",
     "patch_count": 19,
     "patch_generation": 15,
     "pinned": false,
     "state": "active",
-    "use_count": 46,
+    "use_count": 47,
     "view_count": 9
   },
   "himalaya": {
@@ -1365,13 +1365,13 @@
     "created_by": null,
     "last_patched_at": "2026-12-24T10:38:25.873130+00:00",
     "last_reused_patch_generation": 12,
-    "last_used_at": "2026-12-25T10:30:28.554680+00:00",
+    "last_used_at": "2026-12-28T00:30:26.907411+00:00",
     "last_viewed_at": "2026-12-09T12:06:33.985199+00:00",
     "patch_count": 164,
     "patch_generation": 12,
     "pinned": false,
     "state": "active",
-    "use_count": 1083,
+    "use_count": 1085,
     "view_count": 159
   },
   "self-improvement-loop": {
@@ -1505,7 +1505,7 @@
     "view_count": 33
   },
   "system-health-monitoring": {
-    "archived_at": null,
+    "archived_at": "2026-12-27T12:38:28.903510+00:00",
     "created_at": "2026-06-28T23:26:01.065103+00:00",
     "created_by": "agent",
     "last_patched_at": "2026-11-20T22:44:10.144975+00:00",
@@ -1515,7 +1515,7 @@
     "patch_count": 18,
     "patch_generation": 3,
     "pinned": false,
-    "state": "stale",
+    "state": "archived",
     "use_count": 28,
     "view_count": 28
   },
