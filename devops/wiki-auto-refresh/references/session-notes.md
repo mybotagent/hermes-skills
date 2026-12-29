@@ -2,6 +2,16 @@
 
 누적 세션 노트. 각 항목은 (날짜, 발견, 적용) 형식.
 
+## 2026-12-28 (21:00 KST) — **P19 재감염 1건(committed 변형, surgical fix로 PAT B 재등록)** + P36 35차(12-28 브리핑 + 18:30 매크로 리포트 백필, 원본 한자 20자·13자 제거) + audit 7종 통과 + **push 게이트 재차단(P40 재발, parent ahead 2 / logs ahead 4)** + 매크로 리포트 저장 실패 3일 연속 재발
+- **P19 3단계 판별**: working tree 1 / HEAD 1 / origin/main 1 → **재감염 1건, committed 변형**. 12-21 committed 변형 이후 12-26(일) weekly cleanup이 재발 → **"N일 연속 0건"은 재발 배제 아님** (P38/P19 재확인)
+- **오염 행**: `index.md` 43행 — `raw/2026-W52-weekly-recap-draft.md`를 PAT A(`[text](path)`) + "자동 추가 (2026-12-26)" 레이블로 삽입. 파일은 실존 → 단순 삭제 시 REAL MISSING 유발
+- **조치 (surgical fix, parent 복원 아님)**: `assert len(idx)==1`로 1건 매치 강제 후 정식 PAT B 형식으로 재등록(`- 2026-W52-weekly-recap-draft (raw/...) — 🆕 ... 초안 (publish 전 사용자 확인 대기)`). 처리 후 `grep -c '자동 추가' index.md` = 0, index-md-audit REAL MISSING 0
+- **audit 7종 통과**: wikilink BROKEN 0 (100p) · markdown-link P11 0 / broken 0 · index-md registered 109 / actual 102 (+submodule 7) REAL MISSING 0 · tag taxonomy 203·Unknown 0 · logs-index broken 0/notref 0/covered 13/ambiguous 0 · dup-updated 0 (240p) · **stale 66/0/29** (기준선 66/0/28 → immutable 28→29, raw/archive 신규 1건 정상 증가)
+- **P36 35차 백필**: `2916cc9c2ceb` 12-28 18:03 브리핑(원본 한자 20자) + `b96583fa9d27` 12-28 18:51 매크로 리포트(원본 한자 13자) → 전부 한국어로 재작성. `b05629511dd9` 12-28 09:04 버전 체크는 원본 응답 `[SILENT]` → 백필 불필요 (**P36 신규 교훈 실증: 매 실행 원본 출력 직접 확인**)
+- **★ 자기검증 재발 (P37 항목 4)**: 재작성 문장에서 한자 2자 유입(거래소득세 표기 부분) → 즉시 한국어 표기로 교체 후 0건 확인. 쓰기 스크립트에 자체 QA 게이트(CJK 0 + FFFD 0 확인 후에만 write) 삽입해 재발 차단
+- **신규 발견 (보고만)**: ① 매크로 리포트 `macro_context.json` 저장 실패 **3일 연속**(12-25·12-26·12-28) — 도구 호출 상한에 저장 단계 도달 실패, 18:35 파이프라인은 stale 소비. 원시 자료는 /tmp에 캐시되어 수동 복구 가능. ② 브리핑 크론 toolset에 `file` 부재 → 근본 조치 미진행 (승인 없이 진행 안 함)
+- **커밋**: logs `6d51e95` / parent `48e6639` (index.md 1건 + LOG.md 1건 + logs pointer bump). **push 게이트 차단 재발(P40)** — parent ahead 2 / logs ahead 4 누적
+
 ## 2026-12-25 (21:00 KST) — P19 재감염 0건 (3단계 판별) + P36 34차 (12-25 브리핑 + 18:30 매크로 리포트 백필, 원본 한자 3자·41자 제거) + audit 7종 통과 + **push 게이트 재차단(P40 재발, parent ahead 1 / logs ahead 18)** + 매크로 리포트 저장 실패 신규 발견
 - **P19 3단계 판별**: working tree 0 / HEAD 0 / origin/main 0 → **재감염 0건**. 12-21 committed 변형 이후 재발 없음. stash 비어 있음, branch main, `git diff HEAD --stat -- index.md` 빈 결과
 - **audit 7종 전항목 통과**: wikilink BROKEN 0 / CD 0 / BN 0 / MDX 0 (99p) · markdown P11 0 / broken 0 · index-md registered 101 = actual 101, dead 0, REAL MISSING 0 · tag taxonomy 203 · used 147 · Unknown 0 · logs-index broken 0 / notref 0 / covered 13 / ambiguous 0 · dup-updated 0건 (236p) · stale 66 / NO DATE operational 0 / immutable 28 (12-24 기준선과 완전 일치)

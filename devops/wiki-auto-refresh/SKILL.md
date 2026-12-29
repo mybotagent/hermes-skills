@@ -1,8 +1,9 @@
 ---
 name: wiki-auto-refresh
 description: "매일 21:00 KST SOP Wiki 자동 갱신 — kanban 태스크 생성 → 위키 헬스 체크 → auto-fix → git push → 완료 보고"
-version: "1.59.0"
+version: "1.60.0"
 changelog:
+  - "2026-12-28: **P19 재감염 1건(committed 변형) + P36 35차 백필 + push 게이트 재차단**. 3단계 판별 working 1 / HEAD 1 / origin 1 → **committed 변형**(12-26 일 weekly cleanup이 W52 raw를 PAT A+자동추가로 삽입) → surgical fix(`assert len(idx)==1` 1건 매치 강제)로 PAT B 정식 형식 재등록(단순 삭제 시 REAL MISSING 유발). audit 7종 통과(index-md registered 109/actual 102, tag taxonomy 203·Unknown 0, logs-index broken 0/notref 0/covered 13/ambiguous 0, stale 66/0/29, dup-updated 0/240p). P36 35차 — `2916cc9c2ceb` 12-28 18:03 브리핑 원본 **CJK 20자** + `b96583fa9d27` 12-28 18:51 매크로 리포트 원본 **CJK 13자** → 전부 한국어 재작성 백필. `b05629511dd9` 12-28 09:04 버전 체크는 원본 응답 `[SILENT]` → 백필 불필요(**P36 신규 교훈 실증**). CJK/FFFD 검증 = LOG.md + logs/index.md + 신규 로그 파일 전체(0건). Neo4j 인덱서 340 Page / 378 LINKS / 418 Refs. 커밋 logs `6d51e95` / parent `48e6639` — **push 게이트 차단 재발**(P40, parent ahead 2 / logs ahead 4). **★ 신규 교훈 2건**: (a) **쓰기 스크립트에 자체 QA 게이트를 넣을 것** — CJK 0 + FFFD 0 확인 후에만 write 실행(이번 실행에서 재작성 문장 속 한자 2자 유입을 게이트가 잡아 미기입 방지) (b) **매크로 리포트 `macro_context.json` 저장 실패 3일 연속**(12-25·12-26·12-28) — 도구 호출 상한에 저장 단계 도달 실패. 원시 자료 /tmp 캐시로 수동 복구 가능, 근본 조치(브리핑 크론 toolset에 `file` 추가)는 승인 없이 진행하지 않음."
   - "2026-12-23: **P19 재감염 0건 + P36 32차 백필(버전체크+브리핑 2건) + push 게이트 재차단**. 3단계 판별 working 0 / HEAD 0 / origin 0 → 재감염 0건. P18 전역 스캔 0건(wiki + 스킬 references/), logs/index.md triple-pipe 0건. audit 7종 전항목 통과(index-md registered 101 = actual 101, tag taxonomy 203·Unknown 0, logs-index broken 0/notref 0/covered 13/ambiguous 0, stale 66/0/28, dup-updated 0/233p). P36 32차 — `b05629511dd9` 12-23 09:12 버전 체크(v1.0.8 유지 + 대시보드 재시작 대기 경고 자가 복구 1건: 리마인더 파일이 pid 생존에 묶여 매일 경고 재발) + `2916cc9c2ceb` 12-23 18:30 브리핑 원본 **CJK 9자** → 전부 한국어 재작성 백필 + frontmatter updated → 2026-12-23. CJK/FFFD 검증 범위 = LOG.md + logs/index.md + 신규 로그 파일 전체(0건). Neo4j 인덱서 330 Page / 377 LINKS / 407 Refs. 커밋 logs `7358381` / parent `aed750c` — **push 게이트 차단 재발**(P40, parent ahead 10 / logs ahead 14 누적). **★ P36 신규 교훈 — 09:00 버전 체크 크론이 [SILENT]이 아닐 수 있음**: 12-22는 [SILENT]이었으나 12-23은 자가 복구 1건이 있어 유효 출력이었음 → 직전 실행 결과만 보고 생략하지 말고 **매 실행 원본 출력을 직접 확인할 것**."
 
 author: aiprofit
@@ -1157,6 +1158,14 @@ for k in set(list(cur)+list(orig)):
    - 실제 사례 (2026-12-08): 12-08 09:00 **버전 체크 크론**(`b05629511dd9`)이 만든 섹션의 doctor 이슈 항목에 한자 1자가 잔존해 있었음. 백필 대상(브리핑 섹션)이 아닌 **다른 크론의 산출물**이라 백필 검증만으로는 놓칠 수 있다.
    - → **CJK 검증은 LOG.md 전체 파일 대상으로만 의미가 있다.** 신규 백필분·기존 섹션·다른 크론 산출물·frontmatter 전부 포함. "내가 이번에 추가한 부분만 검증"은 불충분하다.
    - **★ P37 항목 5 재발 실증**: 신규 실행 로그 파일(`logs/2026/2026-12-08-2100.md`)을 작성할 때도 "CJK 잔존 1자를 한국어로 교체"하는 과정에서 **감지된 한자를 예시 인용** → 서술형으로 재작성 후 0건 확인. 신규 로그 파일 본문도 같은 함정 대상.
+
+
+9. **★ 쓰기 스크립트에 자체 QA 게이트를 넣을 것 (2026-12-28 실전).** LOG.md 백필은 python 스크립트로 작성하므로, **CJK 0 + FFFD 0을 확인한 뒤에만 `write`를 실행**하도록 게이트를 넣으면 재작성 문장 속 한자 유입이 파일에 기록되기 전에 차단된다. 12-28 실행에서 이 게이트가 재작성 문장 속 한자 2자 유입을 잡아 미기입을 방지함. 패턴:
+   ```python
+   cj = [c for c in s if '\u4e00' <= c <= '\u9fff']
+   assert not cj and '\ufffd' not in s, "QA failed"   # 통과시에만 write
+   io.open(path, "w", encoding="utf-8").write(s)
+   ```
 
 **P36 재발 확인 (2026-11-11):** 11-06 / 11-09 / 11-10에 이어 11-11도 동일 패턴.
 → **매일 반복되는 구조적 결함**이며, 근본 조치(브리핑 크론 toolset에 `file` 추가 + 프롬프트에 기록 단계)는
