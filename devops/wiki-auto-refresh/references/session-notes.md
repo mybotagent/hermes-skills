@@ -2,6 +2,18 @@
 
 누적 세션 노트. 각 항목은 (날짜, 발견, 적용) 형식.
 
+## 2026-12-29 (21:00 KST) — **P19 재감염 0건** + P36 36차(12-29 버전체크 + 브리핑 + 매크로 3건 백필, 원본 한자 16자·7자 제거) + audit 7종 통과 + **push 게이트 재차단(P40 재발, parent ahead 3 / logs ahead 5)** + 매크로 리포트 저장 실패 4일 연속 재발
+- **P19 3단계 판별**: working 0 / HEAD 0 / **origin/main 1** → **재감염 0건**. origin의 1건은 12-28 surgical fix 커밋이 아직 미push 상태라 원격에 잔존하는 정상 상황 (P40 미push 누적의 부수 증상). 3단계 판별에서 origin > 0이라도 HEAD/working이 0이면 신규 재감염 아님을 구분해야 함 — **origin 단독 1건은 "미push 잔존"으로 해석할 것**
+- **P36 36차 — 3건 백필**: `b05629511dd9` 12-29 09:22 버전 체크(v1.1.1 → **v1.1.2** 업데이트 완료, 대시보드 재기동, 게이트웨이 systemd 타이머 지연 재시작 예약, doctor 이슈 4건) — CJK 0자였으나 **유효 출력이므로 백필 대상**(P36 신규 교훈 실증 2회 연속) · `2916cc9c2ceb` 12-29 18:09 브리핑 원본 **CJK 16자** → 한국어 재작성 · `b96583fa9d27` 12-29 18:52 매크로 원본 **CJK 7자** → 한국어 재작성
+- **★ P37 항목 9 실전 — 쓰기 스크립트 자체 QA 게이트가 실제로 한자를 잡음**: 백필 스크립트에 `assert not cj and repl == 0` 게이트를 넣고 write 직전에 실행 → **재작성 문장 속 한자 1자(부족설 관련 표현)가 미기입 전에 차단**되어 재작성 1회 후 통과. 게이트를 내장하지 않았다면 해당 한자가 LOG.md에 기록되었을 것
+- **CJK/FFFD 검증 범위**: LOG.md 전체 + logs/index.md + 신규 로그 파일 전체 → 0건 (P37 항목 6·7·8 준수). 신규 로그 파일 작성 시에도 **감지된 한자를 코드백틱으로 인용하지 않고 서술형으로만 기록**(P37 항목 5) — 인용은 그 자체가 CJK 재삽입 원인이 되므로
+- **audit 7종 통과**: wikilink 100파일 BROKEN 0 / markdown P11 0 / index-md registered 109·actual 102 (dead link 7건은 전부 `subagents-library/` 서브모듈 경로 — 의도된 오탐) / tag taxonomy 203·Unknown 0 / logs-index broken 0·notref 0·covered 13 / **stale 67/0/29** / dup-updated 0/241p
+- **stale 66 → 67 증가 확인**: `infra/cron-jobs.md`(11-29 기준)가 30일 경과로 신규 stale에 진입. 정상 산정이며 스크립트 버그 아님
+- **logs/index.md 행 추가**: 기준 행 prefix는 **고정 `||`** 사용 (P36 실전 메모 — `lines[anchor][:lines[anchor].index('|',2)]`는 날짜까지 prefix에 섞여 삽입 행이 `|| 12-28 21:00 12-29 21:00 |` 형태가 됨). python 인서트 위치 line 10, `cat -A` prefix 일치 확인, triple-pipe 0건, `git diff --check` 통과, logs-index 감사 broken=0/notref=0
+- **Neo4j 인덱서**: 340 Page / 378 LINKS / 418 Refs (증분 정상)
+- **push 게이트 재차단(P40)**: parent ahead 3 / logs ahead 5. 커밋 `a93b928`(parent) / `0a5f288`(logs) 생성됨, push는 게이트 차단으로 사용자 수동 대기
+- **매크로 리포트 `macro_context.json` 저장 실패 4일 연속(12-25·12-26·12-28·12-29)**: 유형 동일(도구 호출 한도 → 저장 단계 도달 실패). 원시 자료 `/tmp/macro_20261229/`에 BLS·EFFR·환율·종목별 수집 파일 잔존 → 수동 저장 스크립트 1회 실행으로 복구 가능. 근본 조치(크론 toolset에 `file` 추가)는 승인 없이 진행하지 않음
+
 ## 2026-12-28 (21:00 KST) — **P19 재감염 1건(committed 변형, surgical fix로 PAT B 재등록)** + P36 35차(12-28 브리핑 + 18:30 매크로 리포트 백필, 원본 한자 20자·13자 제거) + audit 7종 통과 + **push 게이트 재차단(P40 재발, parent ahead 2 / logs ahead 4)** + 매크로 리포트 저장 실패 3일 연속 재발
 - **P19 3단계 판별**: working tree 1 / HEAD 1 / origin/main 1 → **재감염 1건, committed 변형**. 12-21 committed 변형 이후 12-26(일) weekly cleanup이 재발 → **"N일 연속 0건"은 재발 배제 아님** (P38/P19 재확인)
 - **오염 행**: `index.md` 43행 — `raw/2026-W52-weekly-recap-draft.md`를 PAT A(`[text](path)`) + "자동 추가 (2026-12-26)" 레이블로 삽입. 파일은 실존 → 단순 삭제 시 REAL MISSING 유발
