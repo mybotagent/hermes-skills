@@ -307,7 +307,11 @@ rm ~/.hermes/cron/.tick.lock
    | **브렌트 유가** | **CNBC XML `@LCO.1` (2026-10-26 검증)** | `curl -sL --max-time 12 "https://quote.cnbc.com/quote-html-webservice/quote.htm?symbols=@LCO.1&requestMethod=itk" -H "User-Agent: $UA"` → ICE Brent Crude (Dec'26) 115.08. "CNBC는 Brent 미지원" 기록은 폐기 |
    | **BLS CPI period 키** | `'M09'` 형식 | 응답의 `period`는 `"M09"` (문자 M 접두). `"09"`로 인덱싱하면 KeyError → YoY 계산 조용히 실패 |
 
-   ### 🚨 CNBC 전_SYMBOL 차단 (Akamai Access Denied) — 2026-12-24 신규
+   ### 🚨 CNBC 전_SYMBOL 차단 (Akamai Access Denied) — 2026-12-24 신규, 2026-12-30 재확인
+
+   **2026-12-30 재확인**: `quote.cnbc.com/quote-html-webservice/quote.htm`가 심볼 7개(US10Y/US30Y/.DXY/@CL.1/@LCO.1/.VIX/.SPX) 전부 **418바이트 Access Denied HTML**을 반환. XML API는 완전히 죽은 상태이며, HTML embed(`www.cnbc.com/quotes/...`)도 동일. **이번 크론은 전량 web_search 스니펫 + Reuters/AP + Naver siseJson으로 대체 수집했다** — 차기 크론도 같은 경로를 쓸 것.
+
+   **🚨 파이프라인 종료 조건 (2026-12-30 추가)**: 이 크론은 **스크립트 단계에서 PDF/CSV 등 산출물만 생성하고 종료하는 파이프라인의 데이터 수집 계층**이다. 산출물(예: `macro_context.json`)이 정상 저장·검증되면 파이프라인은 계속 실행된다. 산출물 저장 실패가 곧 파이프라인 중단이며, 이 경우 stdout 첫 줄에 실패를 명시하고 운영자에게 알린다.
 
    **증상**: `quote.cnbc.com/quote-html-webservice/quote.htm?symbols=.SPX&requestMethod=itk`가 HTTP 420바이트짜리 HTML(`<TITLE>Access Denied</TITLE>` + `errors.edgesuite.net/...`) 반환. `www.cnbc.com/quotes/.SPX` HTML도 동일하게 빈 grep 결과. **XML/HTML 모두 죽음** — UA를 바꿔도 무효(문자열 치환이라 Akamai가 UA를 무시한 것이 아니라 엣지 룰이 IP/시그니처 기반 차단).
 
@@ -422,6 +426,21 @@ rm ~/.hermes/cron/.tick.lock
 
 **HARD RULE**
 - 리포트에 **종가·일변동률·주간수익률**을 쓸 때는 **Naver siseJson** (`api.finance.naver.com/siseJson.naver`) 사용. Polling은 실시간 모멘텀 전용.
+### 🚨 siseJson 당일 행이 매체 정규장 종가와 불일치 — 6종목 중 3개 (2026-12-30 실측)
+
+2026-12-30 장 마감 후 6종목 비교 결과, siseJson 당일 행이 정규장 종가와 **3/6 종목 어긋났다**:
+
+| 종목 | siseJson | 매체 정규장 | 차이 |
+|:--|--:|--:|:--|
+| 삼성전자 | 176,400 | 176,100 (-2.76%) | +300원 |
+| 삼성전기 | 885,000 | 888,000 (-3.58%) | -3,000원 |
+| 에이피알 | 301,500 | 303,000 (+3.95%) | -1,500원 |
+| SK하이닉스 | 1,124,000 | 1,124,000 | 일치 |
+| 현대차 | 317,500 | 317,500 | 일치 |
+| HD현대일렉트릭 | 575,000 | 575,000 | 일치 |
+
+→ **지수(siseJson symbol=KOSPI/KOSDAQ)는 일치해도 개별주는 절반이 어긋난다.** NXT 혼합 영향이 종목별로 불균등하다. 개별주 확정 종가는 반드시 매체 마감 기사를 1순위로 하고 siseJson은 교차검증용으로만 쓴다.
+
 - **🚨 Polling `cr`은 방향 확인용으로 절대 금지 (2026-11-05 실측)**: 삼성전자 polling 원자료가 `+6.88%`로 표시됐으나 siseJson 확정 종가는 **-8.58%** — 하락 종목에서 부호가 반대로 해석됐다. 뉴스 방향과 충돌하면 Polling을 "틀렸다"고 결론내리지 말고 **siseJson으로 재확인**할 것.
 - **🚨 KOSPI/KOSDAQ도 siseJson이 1순위 (2026-11-05 검증)**: `symbol=KOSPI` / `symbol=KOSDAQ`(문자열)로 개별주와 동일 포맷의 일봉을 반환 (KOSPI 5,383.80 / -5.28%, KOSDAQ 678.41 / -5.11%). `symbol=001`은 여전히 garbled. Yahoo `^KS11`/`^KOSDAQ`은 429이므로 의존 금지.
 - **⚠️ siseJson 정규식이 엄격하면 `rows 0`으로 조용히 실패**: 공백/따옴표/선택 소수부를 허용하는 정규식 사용, `rows==0`이면 원문 1KB를 먼저 출력해 파싱 버그인지 확인. 주간수익률 기준일은 `p[-6]`이 아니라 **명시적 날짜**로 고정하고 리포트에 함께 표기.
