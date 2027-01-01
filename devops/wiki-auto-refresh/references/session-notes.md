@@ -2,6 +2,19 @@
 
 누적 세션 노트. 각 항목은 (날짜, 발견, 적용) 형식.
 
+## 2026-12-31 (21:00 KST) — **P19 재감염 0건** + P36 38차(12-31 브리핑 + 매크로 2건 백필, 원본 한자 4자·2자 제거; 12-31 버전체크는 `[SILENT]`이라 백필 생략) + audit 7종 통과 + **push 게이트 재차단(P40 재발, parent ahead 5 / logs ahead 7)** + **매크로 리포트 프로덕션 저장 성공 6일 연속**
+- **P19 3단계 판별**: working 0 / HEAD 0 / **origin/main 1** → **재감염 0건**. origin 1건은 12-28 surgical fix 커밋 미push 잔존 (P40 부수 증상). 3일 연속 동일 판정
+- **P18 전역 스캔**: wiki 전체 + 스킬 references/ 모두 `^|- ` 0건
+- **audit 7종 통과**: wikilink MD 0/WL 0/CD 0/BN 0/MDX 0 · markdown P11 0/broken 0 · index-md registered 109/actual 102/REAL MISSING 0(dead 7건은 subagents-library 서브모듈 경로) · tag taxonomy 147·Unknown 0 · logs-index broken 0/notref 0/covered 13/ambiguous 0 · stale 67/0/29 · dup-updated 0/243p
+- **P36 38차 백필**: 12-31 버전체크(`b05629511dd9` 09:05) 원본 Response = `[SILENT]` → **백필 생략**(P36 신규 교훈 "매 실행 원본 직접 확인" 실증) · 브리핑(`2916cc9c2ceb` 18:25) 원본 Response 한자 4자 · 매크로(`b96583fa9d27` 18:41) 원본 Response 한자 2자 → 둘 다 전부 한국어로 재작성 백필. 쓰기 스크립트 자체 QA 게이트(CJK 0 + FFFD 0 확인 후에만 write) 통과. LOG.md frontmatter `updated:` 2026-12-30 → 2026-12-31
+- **CJK/FFFD 검증**: LOG.md 0/0 · logs/index.md 0/0 (신규 로그 파일 본문 포함 0건)
+- **logs/index.md 행 추가**: python 인서트(기준 행 prefix `||` 복사) → 삽입 위치 line 10, triple-pipe 0건, `cat -A`로 12-31/12-30 행 prefix 일치 확인, `git diff --check` 통과, logs-index 재감사 broken 0/notref 0
+- **매크로 저장 상태**: 12-31 프로덕션 저장 성공(2경로 타임스탬프 일치, news 23건, 본문 3,428자, CJK 0) → 12-30 종료 이후 **6일 연속 성공**. P36 계열 수동 백필 부담 감소
+- **브리핑 신규 확인 (위키 범위 밖)**: paper_tracker 누적 -23.96% vs SPY -0.18%(23.8%p 격차), MDD -37.03% / Sharpe -0.90 · `paper_tracker_metrics.json` 최근 1개월/3개월 수익률 둘 다 -1.13% 동일(구간 윈도우 계산 의심) · SK하이닉스 ADR $116.08 vs KRX 1,124,000원(환율 1,335 기준 약 $842) 불일치 → T1 괴리율 순위 제외 권장. 3건 모두 **생성 스크립트 레벨 수정** 대상
+- **커밋**: logs `1e32a97` (신규 로그 파일 + index.md 행) / parent `0308eec` (LOG.md 백필 + submodule bump)
+- **Push 게이트 재차단 (P40)**: parent ahead 5 / logs ahead 7 → 사용자가 수동 push 필요
+- **Neo4j 인덱서**: 340 Page / 378 LINKS / 418 Refs
+
 ## 2026-12-30 (21:00 KST) — **P19 재감염 0건** + P36 37차(12-30 버전체크 + 브리핑 + 매크로 3건 백필, 원본 한자 2자·152자·36자 제거) + audit 7종 통과 + **push 게이트 재차단(P40 재발, parent ahead 4 / logs ahead 6)** + **매크로 리포트 저장 성공 — 5일 연속 실패 종료**
 - **P19 3단계 판별**: working 0 / HEAD 0 / **origin/main 1** → **재감염 0건**. origin의 1건은 12-28 surgical fix 커밋 미push 잔존 (P40 부수 증상). **origin 단독 1건은 "미push 잔존"으로 해석** — 12-29와 동일한 판정, 2일 연속 실증
 - **P36 37차 — 3건 백필**: `b05629511dd9` 12-30 09:03 버전 체크 (v1.1.2 유지·업데이트 없음, doctor 이슈 4건, state.db 1.88GB) — 원본 CJK 2자 + FFFD 2자리 → 한국어 재작성 · `2916cc9c2ceb` 12-30 18:34 브리핑 원본 **CJK 152자** → 한국어 재작성 · `b96583fa9d27` 12-30 18:34 매크로 원본 **CJK 36자** → 한국어 재작성
