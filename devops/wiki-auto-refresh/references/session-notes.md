@@ -2,6 +2,20 @@
 
 누적 세션 노트. 각 항목은 (날짜, 발견, 적용) 형식.
 
+## 2027-01-01 (21:00 KST) — **P19 재감염 0건** + P36 39차(01-01 브리핑 + 매크로 2건 백필, 원본 한자 7자·0자; 01-01 버전체크는 `[SILENT]`이라 백필 생략) + audit 7종 통과 + **push 게이트 재차단(P40 재발, parent ahead 9 / logs ahead 8)** + **매크로 리포트 프로덕션 저장 성공 7일 연속** + **logs/index.md 연도 섹션 신설(## 2027 / ### January)**
+- **P19 3단계 판별**: working 0 / HEAD 0 / **origin/main 1** → **재감염 0건**. origin 1건은 12-28 surgical fix 커밋 미push 잔존 (P40 부수 증상). 4일 연속 동일 판정
+- **P18 전역 스캔**: wiki 전체 + 스킬 references/ 모두 `^|- ` 0건
+- **audit 7종 통과**: wikilink MD 0/WL 0/CD 0/BN 0/MDX 0 (100p) · markdown P11 0/broken 0 · index-md registered 109/actual 102/REAL MISSING 0(dead 7건은 subagents-library 서브모듈 경로) · tag taxonomy 203·Unknown 0 · logs-index broken 0/notref 0/covered 13/ambiguous 0 · **stale 67/0/29** (12-31 기준선과 완전 일치) · dup-updated 0/244p
+- **P36 39차 백필**: 01-01 버전체크(`b05629511dd9` 09:02) 원본 Response = `[SILENT]` → **백필 생략**(P36 신규 교훈 "매 실행 원본 직접 확인" 2회 연속 실증) · 브리핑(`2916cc9c2ceb` 18:08) 원본 Response 한자 7자 · 매크로(`b96583fa9d27` 18:35) 원본 Response 한자 0자 → 둘 다 서술형 한국어로 재작성 백필. 쓰기 스크립트 자체 QA 게이트(CJK 0 + FFFD 0 확인 후에만 write) 통과. LOG.md frontmatter `updated:` 2026-12-31 → 2027-01-01
+- **★ LOG.md 섹션 삽입 위치**: LOG.md는 **오래것 먼저(시간순)** 구조라 파일 끝 append가 아니라 날짜순 위치(2027-01-01 스크리닝 섹션 직전)에 삽입. session-notes.md(prepend)와 구조가 반대이므로 구분 필요
+- **CJK/FFFD 검증 범위**: LOG.md 전체 + logs/index.md + 신규 로그 파일 전체 → 0건 (P37 항목 6·7·8 준수). 신규 로그 파일 본문도 서술형으로만 기록
+- **★ logs/index.md 연도 섹션 신설 (신규)**: 2027년 첫 로그 → `## 2027` + `### January` 섹션을 `## 2026` 앞에 신설 (P30/P32 "월 섹션 헤더 앞에 삽입"의 연도 버전). python 인서트 + QA 게이트(CJK 0 + FFFD 0 + triple-pipe 0) 후 write. `cat -A`로 01-01 행 `||` prefix 확인, logs-index 재감사 broken 0/notref 0
+- **★ 매크로 저장 경로별 상태 불일치 (신규 발견)**: 크론 본문은 "두 경로 timestamp 일치"라 서술하지만, 18:35 LangGraph 파이프라인이 저장 후 5분 뒤 `trade-pipeline/data/macro_context.json`을 **재작성**(timestamp 18:36:29, 키 구성이 종목별 뉴스 포함/시장 스냅샷·품질 메타 없음) → 크론이 쓴 `trading-agents-nuri/data/macro_context.json`(18:30:00+08:00, 시장 스냅샷·품질 메타 포함)과 사후적으로 불일치. 두 파일 모두 한자 0·FFFD 0·뉴스 16건으로 기능 영향 없음. **크론의 "저장 완료" 서술은 저장 직후 시점 기준임** — 검증 시 파일 재확인 필요
+- **브리핑 신규 확인 (위키 범위 밖)**: 01-01은 미국·한국 모두 휴장(신정) → 12/31 미국 마지막 세션 기준. 유가 급등 경로 재확인(브렌트 $90.33 +7.13%, 10년물 5.21% +15bp, DXY 107.46). trade-pipeline 자가치유 3건 반영: ① `market_calendar.py` 2027년 공휴일 세트 추가(1/1 거래일 오인 해결) ② `fair_value.py` yfinance 429 시 자동 fallback ③ `fear_greed_stdout.txt` 3개월 경과 갱신(40.7). 커밋 `c713fea`·`58cfc5d`
+- **커밋**: logs `b6a31fa` (신규 로그 파일 + index.md 행/섹션) / parent `0a8b4f1` (submodule bump) + `a985f54` (LOG.md 백필)
+- **Push 게이트 재차단 (P40)**: parent ahead 9 / logs ahead 8 → 사용자가 수동 push 필요
+- **Neo4j 인덱서**: 340 Page / 378 LINKS / 418 Refs (12-31과 동일)
+
 ## 2026-12-31 (21:00 KST) — **P19 재감염 0건** + P36 38차(12-31 브리핑 + 매크로 2건 백필, 원본 한자 4자·2자 제거; 12-31 버전체크는 `[SILENT]`이라 백필 생략) + audit 7종 통과 + **push 게이트 재차단(P40 재발, parent ahead 5 / logs ahead 7)** + **매크로 리포트 프로덕션 저장 성공 6일 연속**
 - **P19 3단계 판별**: working 0 / HEAD 0 / **origin/main 1** → **재감염 0건**. origin 1건은 12-28 surgical fix 커밋 미push 잔존 (P40 부수 증상). 3일 연속 동일 판정
 - **P18 전역 스캔**: wiki 전체 + 스킬 references/ 모두 `^|- ` 0건
